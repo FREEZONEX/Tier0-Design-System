@@ -7,3 +7,5 @@ import qrcode from 'qrcode-generator'
 // 名片编辑器用它生成二维码（site.js 是普通脚本，从 window 上取）
 ;(window as unknown as { qrcode: typeof qrcode }).qrcode = qrcode
 document.dispatchEvent(new CustomEvent('t0:qr-ready'))
+
+import './skill-editor.jsx'

@@ -41,5 +41,6 @@ export default defineConfig({
   // 独立组件预览由 previews/vite.config.ts 构建，主站不扫描它的入口。
   optimizeDeps: { entries: ['index.html'] },
   plugins: [react(), tailwindcss(), repoData()],
-  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  resolve: { dedupe: ['react', 'react-dom', 'lucide-react', '@radix-ui/react-slot', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+    alias: { '@': path.resolve(__dirname, 'src'), '@tier0/ui': path.join(repo, '02-components/packages/ui'), '@tier0/utils': path.join(repo, '02-components/packages/utils/src/shadcn.ts') } },
 });

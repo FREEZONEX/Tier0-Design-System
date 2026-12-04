@@ -75,7 +75,7 @@
     { zh: 'Tokens', en: 'Tokens', items: [['color', '颜色', 'Color'], ['typography', '字体', 'Typography'], ['spacing', '间距与布局', 'Spacing & layout'], ['shape', '圆角、线宽与阴影', 'Radius, border & shadow'], ['motion', '动效', 'Motion', true]] },
     { zh: 'Components', en: 'Components', items: [['components', 'Tier0 平台组件', 'Tier0 platform'], ['scaffold', '模版应用脚手架', 'App template scaffold']] },
     { zh: 'Brand', en: 'Brand', items: [['logo', 'Logo', 'Logo', true], ['texture', 'Texture', 'Texture', true], ['illustration', '插画与图形', 'Illustration'], ['templates', '品牌资产', 'Assets']] },
-    { zh: 'Skills', en: 'Skills', items: [['skills', 'AI 调用规则', 'AI guidelines', true], ['designmd', 'DESIGN.md', 'DESIGN.md', true]] },
+    { zh: 'Skills', en: 'Skills', items: [['skills', 'AI 调用规则', 'AI guidelines'], ['designmd', 'DESIGN.md', 'DESIGN.md', true]] },
   ];
   const I18N = { tbd: { zh: 'TBD', en: 'TBD' }, copy: { zh: '复制', en: 'Copy' }, copied: { zh: '已复制', en: 'Copied' } };
 
@@ -967,7 +967,15 @@
   const sk = { id: 'tier0-design', brief: '做一页展示 Line-01 实时状态的看板' };
   const adBrief = '用随附的 WMS 文案做中英双语批次追溯广告，黑白各一套。每套含一张横版和四张轮播，导出 PDF。';
   function adShowcase() {
-    return `<div class="ad-showcase"><p>提供产品文案、截图或审定稿，即可按业务场景绘制配图，并适配语言、深浅配色和投放尺寸。</p><div class="ad-master-previews"><figure><a href="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" aria-label="查看大图：工厂 Agent · 中文黑色横版"><img src="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" alt="工厂 Agent · 中文黑色横版" width="1280" height="720" loading="lazy"></a><figcaption><strong>工厂 Agent · 中文黑色横版</strong><span>把设备停机、受影响工单和执行确认串成一张业务图。</span></figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" aria-label="查看大图：WorkBuddy · 中文白色轮播"><img src="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" alt="WorkBuddy · 中文白色轮播" width="1000" height="1000" loading="lazy"></a><figcaption><strong>WorkBuddy · 中文白色轮播</strong><span>用一问一答展示如何查工单，保留真实的提问框和回复层级。</span></figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/builder.jpg" aria-label="查看大图：Builder · 英文黑色轮播"><img src="./03-brand/templates/工厂广告母版/previews/builder.jpg" alt="Builder · 英文黑色轮播" width="1000" height="1000" loading="lazy"></a><figcaption><strong>Builder · 英文黑色轮播</strong><span>把英文需求和生成的点检界面并排呈现，读者能直接看到结果。</span></figcaption></figure></div><p>成套交付时，每种语言和配色各导出一份五页 PDF：横版一页，四张轮播各一页。也可单独制作方图或竖版。</p><a href="./03-brand/templates/工厂广告母版/README.md">查看配文、尺寸与留白规范</a></div>`;
+    const examples = [
+      ['factory-agent', '工厂 Agent', '中文 · 横版', '从设备停机追到受影响的工单。', 1280, 720],
+      ['workbuddy', 'WorkBuddy', '中文 · 轮播', '用一轮对话查询工单进展。', 1000, 1000],
+      ['builder', 'Builder', '英文 · 轮播', '从一句需求生成点检界面。', 1000, 1000],
+    ];
+    return `<section class="sk-example-section"><div class="sk-section-head"><h2>成稿示例</h2><a href="./03-brand/templates/工厂广告母版/README.md">查看母版规范 ↗</a></div><div class="ad-master-previews">${examples.map(([file, title, format, caption, w, h]) => {
+      const src = './03-brand/templates/工厂广告母版/previews/' + file + '.jpg';
+      return `<figure><a href="${src}" aria-label="查看大图：${title}"><img src="${src}" alt="${title}，${format}" width="${w}" height="${h}"></a><figcaption><div><strong>${title}</strong><small>${format}</small></div><span>${caption}</span></figcaption></figure>`;
+    }).join('')}</div></section>`;
   }
   function skPrompt() {
     const s = SKILLS.find(x => x.id === sk.id);
@@ -978,10 +986,14 @@
   }
   function vSkills() {
     const s = SKILLS.find(x => x.id === sk.id);
-    return docHead('Skills', '写下需求，复制指令发给 AI Agent。')
-      + sec('try', '试用', esc(s.desc), `<div class="spec"><div class="spec-bar">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</div>
-          <div class="spec-body" style="display:grid;gap:16px">${s.id === 'tier0-ad-illustration' ? adShowcase() : ''}<div class="ui-field" style="width:100%;max-width:640px"><label class="ui-label" for="sk-brief">需求</label><input class="ui-input" id="sk-brief" placeholder="${s.id === 'tier0-ad-illustration' ? '例如：用 WMS 批次追溯文案做中英双语横版与轮播' : ''}" value="${esc(sk.brief)}"></div><div id="sk-out">${codeBlock(skPrompt())}</div></div></div>`)
-      + sec('files', '文件结构', '', codeBlock(s.id === 'tier0-ad-illustration' ? '.agents/skills/tier0-ad-illustration/SKILL.md' : `.agents/skills/${s.id}/\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md`));
+    const ad = s.id === 'tier0-ad-illustration';
+    const path = '.agents/skills/' + s.id + '/';
+    return `<div class="sk-page"><nav aria-label="选择 Skill">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</nav>
+      <header class="sk-heading"><h1>${ad ? '产品宣传图' : esc(s.zh)}</h1><p>${esc(s.desc)}</p></header>
+      ${ad ? adShowcase() : ''}
+      <section class="sk-use"><div><h2>调用 Skill</h2><code>$${esc(s.id)}</code><p>${ad ? '附上产品文案或界面截图，指定语言、配色和画幅。整套 PDF 包含一张横版和四页轮播。' : '填写需求，将生成的指令复制到 AI 对话中。'}</p></div>
+      <div data-skill-editor data-brief="${esc(sk.brief)}" data-example="${esc(ad ? adBrief : '描述你要制作的内容')}" data-prompt="${esc(skPrompt())}"></div></section>
+      <details class="sk-files"><summary>查看技能文件</summary>${codeBlock(ad ? path + 'SKILL.md' : path + '\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md')}</details></div>`;
   }
 
   function vSoon(id) {
@@ -1318,7 +1330,7 @@
       const smp = document.getElementById('ty-sample'); smp.style.fontWeight = ty.w; smp.style.fontSize = ty.s + 'px'; smp.style.lineHeight = ty.lh; smp.style.letterSpacing = ty.ls + 'em';
       const f = smp.closest('.spec').querySelector('.spec-foot'); f.querySelector('code').textContent = tyCss(); f.querySelector('[data-copy]').dataset.copy = tyCss();
     }
-    if (id === 'sk-brief') { sk.brief = e.target.value; document.getElementById('sk-out').innerHTML = codeBlock(skPrompt()); }
+    if (id === 'sk-brief') { sk.brief = e.target.value; const editor = e.target.closest('[data-skill-editor]'); editor.dataset.prompt = skPrompt(); editor.querySelector('[data-copy]').dataset.copy = editor.dataset.prompt; editor.querySelector('pre').textContent = editor.dataset.prompt; }
   });
   // 首页工作台：跟随鼠标的「向下滚动」提示，外圈随滚动进度填满，滚到底后消失
   const scrollCue = (() => {

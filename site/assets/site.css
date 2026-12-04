@@ -1680,3 +1680,35 @@ button.repo-card { font: inherit; text-align: left; cursor: pointer; }
 
 .ad-master-previews figcaption strong, .ad-master-previews figcaption span { display: block; }
 .ad-master-previews figcaption span { color: var(--muted-foreground); margin-top: 4px; line-height: 1.5; }
+
+/* Skills uses the full document column for the artwork. */
+.doc-wrap.p-skills:not(.p-home) { display:block; }
+.doc-wrap.p-skills:not(.p-home) > .toc { display:none; }
+.sk-page { display:grid; gap:32px; }
+.sk-page nav { overflow-x:auto; }
+.sk-page nav .seg { width:max-content; }
+.sk-page h1,.sk-page h2,.sk-page p,.sk-page figure { margin:0; }
+.sk-page h1 { font-size:clamp(32px,4vw,52px); line-height:1.12; font-weight:500; }
+.sk-page h2 { font-size:20px; line-height:1.35; font-weight:600; }
+.sk-page p,.sk-page figcaption span { color:var(--muted-foreground); line-height:1.65; }
+.sk-heading p { margin-top:12px; }
+.sk-section-head,.sk-page figcaption div { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.sk-section-head a { font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+.sk-page .ad-master-previews { margin:16px 0 0; }
+.sk-page figcaption strong { font-size:15px; }
+.sk-page figcaption small { color:var(--muted-foreground); font-size:12px; }
+.sk-use { border-block:1px solid var(--border); padding:24px 0; display:grid; grid-template-columns:minmax(160px,1fr) minmax(0,2fr); gap:clamp(24px,4vw,48px); }
+.sk-use code { display:block; margin:8px 0; font-size:12px; }
+.sk-use p,.sk-files { font-size:13px; }
+.sk-use label { display:block; font-weight:500; margin-bottom:8px; }
+.sk-use textarea { display:block; width:100%; resize:vertical; border:1px solid var(--input); padding:10px 12px; border-radius:4px; font:inherit; color:inherit; background:var(--background); }
+.sk-use textarea:focus-visible { outline:2px solid var(--ring); outline-offset:1px; }
+.sk-editor-actions { display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px; margin-top:12px; }
+.sk-editor-actions details { flex:1; min-width:0; }
+.sk-page summary { cursor:pointer; padding-block:6px; }
+.sk-editor-actions pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+@media(max-width:720px) { .sk-page { gap:24px; } .sk-use { grid-template-columns:1fr; gap:18px; } }
+@media (max-width:720px) {
+  .doc-wrap.p-skills:not(.p-home) { padding-inline:0; }
+  .doc-wrap.p-skills:not(.p-home) > .doc { padding:24px 18px 64px !important; border:0; }
+}
