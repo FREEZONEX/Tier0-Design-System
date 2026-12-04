@@ -1355,7 +1355,13 @@
 
   (async function start() {
     renderShell();
-    if (location.hash !== '#home') history.replaceState(null, '', '#home');
+    if (new URLSearchParams(location.search).get('skill') === 'tier0-ad-illustration' && (!location.hash || location.hash === '#skills')) {
+      sk.id = 'tier0-ad-illustration';
+      sk.brief = '';
+      history.replaceState(null, '', '#skills');
+    } else if (!location.hash) {
+      history.replaceState(null, '', '#home');
+    }
     document.getElementById('main').innerHTML = '<div class="loading"><i class="sig"></i>读取中</div>';
     await load(); applyTokens(); route();
   })();

@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 
 // 网站运行时读取仓库里的规范文件（00-foundation、01-tokens、03-brand、DESIGN.md）。
@@ -12,6 +13,11 @@ const DATA_FILES = ['DESIGN.md'];
 function repoData(): Plugin {
   return {
     name: 'tier0-repo-data',
+    transformIndexHtml(html) {
+      const script = fs.readFileSync(path.resolve(__dirname, 'public/assets/site.js'));
+      const revision = createHash('sha256').update(script).digest('hex').slice(0, 12);
+      return html.replace('assets/site.js?v=CONTENT', 'assets/site.js?v=' + revision);
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = decodeURIComponent((req.url || '').split('?')[0]);
