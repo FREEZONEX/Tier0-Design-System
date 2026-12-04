@@ -965,10 +965,14 @@
 
   // ---------- skills ----------
   const sk = { id: 'tier0-design', brief: '做一页展示 Line-01 实时状态的看板' };
+  const adBrief = '用随附的 WMS 文案做中英双语批次追溯广告，黑白各一套。每套含一张横版和四张轮播，导出 PDF。';
+  function adShowcase() {
+    return `<div class="ad-showcase"><p>提供产品文案、截图或审定稿，即可按业务场景绘制配图，并适配语言、深浅配色和投放尺寸。</p><div class="ad-master-previews"><figure><a href="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" aria-label="查看大图：工厂 Agent · 中文黑色横版"><img src="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" alt="工厂 Agent · 中文黑色横版" width="1280" height="720" loading="lazy"></a><figcaption><strong>工厂 Agent · 中文黑色横版</strong><span>把设备停机、受影响工单和执行确认串成一张业务图。</span></figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" aria-label="查看大图：WorkBuddy · 中文白色轮播"><img src="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" alt="WorkBuddy · 中文白色轮播" width="1000" height="1000" loading="lazy"></a><figcaption><strong>WorkBuddy · 中文白色轮播</strong><span>用一问一答展示如何查工单，保留真实的提问框和回复层级。</span></figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/builder.jpg" aria-label="查看大图：Builder · 英文黑色轮播"><img src="./03-brand/templates/工厂广告母版/previews/builder.jpg" alt="Builder · 英文黑色轮播" width="1000" height="1000" loading="lazy"></a><figcaption><strong>Builder · 英文黑色轮播</strong><span>把英文需求和生成的点检界面并排呈现，读者能直接看到结果。</span></figcaption></figure></div><p>成套交付时，每种语言和配色各导出一份五页 PDF：横版一页，四张轮播各一页。也可单独制作方图或竖版。</p><a href="./03-brand/templates/工厂广告母版/README.md">查看配文、尺寸与留白规范</a></div>`;
+  }
   function skPrompt() {
     const s = SKILLS.find(x => x.id === sk.id);
     if (s.id === 'tier0-ad-illustration') {
-      return `$${s.id}\n\n${sk.brief || '用随附的 WMS 文案制作中英双语宣传图，分别适配浅色方图和深色横版。'}\n\n依照工厂产品广告母版排版，逐页检查译文、图文含义、安全边距和导出分页。`;
+      return `$${s.id}\n\n${sk.brief || adBrief}\n\n依照工厂产品广告母版排版，逐页检查译文、图文含义、安全边距和导出分页。`;
     }
     return `/${s.id}\n\n需求：${sk.brief}\n\n要求：\n- 先读 .agents/skills/tier0-design/SKILL.md，再读 DESIGN.md\n- 产品界面用 02-components 里的 @tier0/ui 组件，用法见 02-components/guidelines\n- 颜色、字体、间距只用 DESIGN.md 里的 token\n- 原型的状态切换放进右下角「原型控制」\n- 完成后对照 DESIGN.md 的 Do's and Don'ts 和 skill 的自查清单检查`;
   }
@@ -976,8 +980,7 @@
     const s = SKILLS.find(x => x.id === sk.id);
     return docHead('Skills', '写下需求，复制指令发给 AI Agent。')
       + sec('try', '试用', esc(s.desc), `<div class="spec"><div class="spec-bar">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</div>
-          <div class="spec-body" style="display:grid;gap:16px"><div class="ui-field" style="width:100%;max-width:640px"><label class="ui-label" for="sk-brief">需求</label><input class="ui-input" id="sk-brief" value="${esc(sk.brief)}"></div><div id="sk-out">${codeBlock(skPrompt())}</div></div></div>`)
-      + (s.id === 'tier0-ad-illustration' ? sec('template', '宣传图母版', '', `<p>横版采用左右分栏，四张方形轮播分别讲解一个场景。竖版按投放位重排主图和页脚。</p><div class="ad-master-previews"><figure><a href="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" aria-label="查看大图：工厂 Agent · 中文黑色横版"><img src="./03-brand/templates/工厂广告母版/previews/factory-agent.jpg" alt="工厂 Agent · 中文黑色横版" width="1280" height="720" loading="lazy"></a><figcaption>工厂 Agent · 中文黑色横版</figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" aria-label="查看大图：WorkBuddy · 中文白色轮播"><img src="./03-brand/templates/工厂广告母版/previews/workbuddy.jpg" alt="WorkBuddy · 中文白色轮播" width="1000" height="1000" loading="lazy"></a><figcaption>WorkBuddy · 中文白色轮播</figcaption></figure><figure><a href="./03-brand/templates/工厂广告母版/previews/builder.jpg" aria-label="查看大图：Builder · 英文黑色轮播"><img src="./03-brand/templates/工厂广告母版/previews/builder.jpg" alt="Builder · 英文黑色轮播" width="1000" height="1000" loading="lazy"></a><figcaption>Builder · 英文黑色轮播</figcaption></figure></div><a href="./03-brand/templates/工厂广告母版/README.md">查看排版、配色、配文与交付规范</a>`) : '')
+          <div class="spec-body" style="display:grid;gap:16px">${s.id === 'tier0-ad-illustration' ? adShowcase() : ''}<div class="ui-field" style="width:100%;max-width:640px"><label class="ui-label" for="sk-brief">需求</label><input class="ui-input" id="sk-brief" placeholder="${s.id === 'tier0-ad-illustration' ? '例如：用 WMS 批次追溯文案做中英双语横版与轮播' : ''}" value="${esc(sk.brief)}"></div><div id="sk-out">${codeBlock(skPrompt())}</div></div></div>`)
       + sec('files', '文件结构', '', codeBlock(s.id === 'tier0-ad-illustration' ? '.agents/skills/tier0-ad-illustration/SKILL.md' : `.agents/skills/${s.id}/\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md`));
   }
 
