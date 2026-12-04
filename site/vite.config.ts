@@ -32,6 +32,8 @@ function repoData(): Plugin {
 
 export default defineConfig({
   base: './',
+  // 独立组件预览由 previews/vite.config.ts 构建，主站不扫描它的入口。
+  optimizeDeps: { entries: ['index.html'] },
   plugins: [react(), tailwindcss(), repoData()],
   resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
 });
