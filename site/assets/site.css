@@ -1677,3 +1677,6 @@ button.repo-card { font: inherit; text-align: left; cursor: pointer; }
   .ad-master-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .ad-master-previews figure:first-child { grid-column: 1 / -1; }
 }
+
+.ad-master-previews figcaption strong, .ad-master-previews figcaption span { display: block; }
+.ad-master-previews figcaption span { color: var(--muted-foreground); margin-top: 4px; line-height: 1.5; }
