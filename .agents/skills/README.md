@@ -9,6 +9,7 @@ AI 调用规则。把 `00-foundation`、`01-tokens`、`02-components`、`03-bran
 | [`tier0-web`](tier0-web/) | 官网 | 生成官网页面与区块 |
 | [`tier0-slides`](tier0-slides/) | Slides | 生成 PPT / Slides |
 | [`tier0-marketing`](tier0-marketing/) | 宣传物料 | 生成社媒图、海报等宣传物料 |
+| [`tier0-ad-illustration`](tier0-ad-illustration/SKILL.md) | 产品宣传图 | 多语言、跨平台尺寸、黑白配色与业务插画 |
 
 ## 通用 UI 技能
 
