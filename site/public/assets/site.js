@@ -67,6 +67,7 @@
     { id: 'tier0-ui', zh: 'UI 界面', desc: '按设计系统生成产品界面和页面。', typo: 'product' },
     { id: 'tier0-web', zh: '官网', desc: '生成官网页面与区块。', typo: 'web' },
     { id: 'tier0-slides', zh: 'Slides', desc: '生成符合品牌的演示文稿。', typo: 'web' },
+    { id: 'tier0-ad-illustration', zh: '产品宣传图', desc: '按语言、投放尺寸和深浅配色制作产品宣传图，按业务选择真实界面或等距插画。', typo: 'web' },
     { id: 'tier0-marketing', zh: '宣传物料', desc: '生成社媒图、海报等宣传物料。', typo: 'web' },
   ];
   const NAV = [
@@ -966,6 +967,9 @@
   const sk = { id: 'tier0-design', brief: '做一页展示 Line-01 实时状态的看板' };
   function skPrompt() {
     const s = SKILLS.find(x => x.id === sk.id);
+    if (s.id === 'tier0-ad-illustration') {
+      return `$${s.id}\n\n${sk.brief || '用随附的 WMS 文案制作中英双语宣传图，分别适配浅色方图和深色横版。'}\n\n依照工厂产品广告母版排版，逐页检查译文、图文含义、安全边距和导出分页。`;
+    }
     return `/${s.id}\n\n需求：${sk.brief}\n\n要求：\n- 先读 .agents/skills/tier0-design/SKILL.md，再读 DESIGN.md\n- 产品界面用 02-components 里的 @tier0/ui 组件，用法见 02-components/guidelines\n- 颜色、字体、间距只用 DESIGN.md 里的 token\n- 原型的状态切换放进右下角「原型控制」\n- 完成后对照 DESIGN.md 的 Do's and Don'ts 和 skill 的自查清单检查`;
   }
   function vSkills() {
@@ -973,7 +977,8 @@
     return docHead('Skills', '写下需求，复制指令发给 AI Agent。')
       + sec('try', '试用', esc(s.desc), `<div class="spec"><div class="spec-bar">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</div>
           <div class="spec-body" style="display:grid;gap:16px"><div class="ui-field" style="width:100%;max-width:640px"><label class="ui-label" for="sk-brief">需求</label><input class="ui-input" id="sk-brief" value="${esc(sk.brief)}"></div><div id="sk-out">${codeBlock(skPrompt())}</div></div></div>`)
-      + sec('files', '文件结构', '', codeBlock(`.agents/skills/${s.id}/\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md`));
+      + (s.id === 'tier0-ad-illustration' ? sec('template', '宣传图母版', '', `<p>横版采用左右分栏，四张方形轮播分别讲解一个场景。竖版按投放位重排主图和页脚。</p><a href="./03-brand/templates/工厂广告母版/README.md">查看排版、配色、配文与交付规范</a>`) : '')
+      + sec('files', '文件结构', '', codeBlock(s.id === 'tier0-ad-illustration' ? '.agents/skills/tier0-ad-illustration/SKILL.md' : `.agents/skills/${s.id}/\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md`));
   }
 
   function vSoon(id) {
@@ -1291,7 +1296,10 @@
       if (k === 'labcolor') { lab.color = v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); return; }
       if (k === 'labsrc') { labUseSrc(v); sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); return; }
       if (k === 'lgtheme') { lgTheme = v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); const st = document.querySelector('.logo-mo'); if (st) st.classList.toggle('on-dark', v === 'dark'); return; }
-      if (k === 'tyfam') ty.fam = v; if (k === 'tyset') ty.set = v; if (k === 'ctheme') compTheme = v; if (k === 'skill') sk.id = v;
+      if (k === 'tyfam') ty.fam = v; if (k === 'tyset') ty.set = v; if (k === 'ctheme') compTheme = v; if (k === 'skill') {
+        if (sk.brief === '做一页展示 Line-01 实时状态的看板' && v === 'tier0-ad-illustration') sk.brief = '';
+        sk.id = v;
+      }
       return route(true);
     }
   });
