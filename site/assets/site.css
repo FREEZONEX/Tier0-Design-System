@@ -1667,3 +1667,13 @@ button.repo-card { font: inherit; text-align: left; cursor: pointer; }
 .doc-head-bar { flex-wrap: wrap; align-items: center; row-gap: 12px; } .doc-head-bar .doc-head-actions { margin-top: 0; }
 .ba-url { grid-template-columns: 64px minmax(0, 1fr) auto; }
 .ba-tbd { margin-left: 8px; font-family: var(--font-sans); font-size: 12px; color: var(--muted-foreground); }
+
+.ad-master-previews { display: grid; grid-template-columns: 16fr 9fr 9fr; gap: 16px; margin: 20px 0; }
+.ad-master-previews figure { min-width: 0; margin: 0; }
+.ad-master-previews a, .ad-master-previews img { display: block; }
+.ad-master-previews img { width: 100%; height: auto; outline: 1px solid var(--border); outline-offset: -1px; }
+.ad-master-previews figcaption { margin-top: 8px; font-size: 13px; }
+@media (max-width: 720px) {
+  .ad-master-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ad-master-previews figure:first-child { grid-column: 1 / -1; }
+}
