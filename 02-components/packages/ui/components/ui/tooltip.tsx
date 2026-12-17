@@ -4,6 +4,7 @@ import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import * as React from 'react';
 
 import { cn } from '@tier0/utils';
+import { PortalHost } from './portal-host';
 
 function TooltipProvider({ delayDuration = 0, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />;
@@ -33,8 +34,9 @@ function TooltipContent({
   /** Portal 挂载点透传（缺省=radix 默认 body，行为不变）；非 dashboard 宿主的作用域容器注入口。 */
   container?: HTMLElement | null;
 }) {
+  const host = React.useContext(PortalHost);
   return (
-    <TooltipPrimitive.Portal container={container ?? undefined}>
+    <TooltipPrimitive.Portal container={container ?? host}>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}

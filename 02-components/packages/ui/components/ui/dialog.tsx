@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
 import { cn } from '@tier0/utils';
+import { PortalHost } from './portal-host';
 
 const DialogOpenContext = React.createContext<boolean | undefined>(undefined);
 
@@ -72,6 +73,7 @@ function DialogContent({
   showCloseButton = true,
   centerType = 'translate',
   container,
+  onInteractOutside,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
@@ -90,8 +92,9 @@ function DialogContent({
 
   const stableChildren = open === false ? stableChildrenRef.current : children;
 
+  const host = React.useContext(PortalHost);
   return (
-    <DialogPortal data-slot="dialog-portal" container={container ?? undefined}>
+    <DialogPortal data-slot="dialog-portal" container={container ?? host}>
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
@@ -106,6 +109,11 @@ function DialogContent({
               )
         }
         {...props}
+        onInteractOutside={(event) => {
+          // 外部点击或焦点变化不关闭弹窗，避免丢失正在填写的内容。
+          event.preventDefault();
+          onInteractOutside?.(event);
+        }}
       >
         {centerType === 'translate' ? (
           <>

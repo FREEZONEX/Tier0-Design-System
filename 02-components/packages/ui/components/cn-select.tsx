@@ -5,9 +5,13 @@ import _ from 'lodash';
 import { useTranslations } from 'next-intl';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 
-type CnSelectOption = { label: React.ReactNode; value: string; title?: string };
+/** disabled：选项列出来但不能选（原因写在 label 或 title 里） */
+type CnSelectOption = { label: React.ReactNode; value: string; title?: string; disabled?: boolean };
 
-export interface CnSelectProps {
+export interface CnSelectProps extends Pick<
+  React.ComponentProps<typeof SelectTrigger>,
+  'id' | 'aria-label' | 'aria-labelledby' | 'aria-describedby' | 'aria-invalid' | 'aria-required'
+> {
   options: CnSelectOption[];
   placeholder?: string;
   value?: string;
@@ -52,6 +56,12 @@ export default function CnSelect({
   disabled,
   side,
   avoidCollisions,
+  id,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  'aria-invalid': ariaInvalid,
+  'aria-required': ariaRequired,
 }: CnSelectProps) {
   const t = useTranslations();
   const selectedOption = _.find(options, { value: value ?? defaultValue });
@@ -67,6 +77,12 @@ export default function CnSelect({
       disabled={disabled}
     >
       <SelectTrigger
+        id={id}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
+        aria-invalid={ariaInvalid}
+        aria-required={ariaRequired}
         withBorder={withBorder}
         className={cn('cursor-pointer', className)}
         size={size}
@@ -78,7 +94,7 @@ export default function CnSelect({
       <SelectContent className={contentClassName} container={container} side={side} avoidCollisions={avoidCollisions}>
         <SelectGroup>
           {_.map(options, (option) => {
-            const { value, label } = option;
+            const { value, label, disabled: optionDisabled } = option;
             const optionTitle = getOptionTitle(option);
 
             return (
@@ -88,6 +104,7 @@ export default function CnSelect({
                 value={value}
                 title={optionTitle}
                 textValue={optionTitle}
+                disabled={optionDisabled}
               >
                 {label}
               </SelectItem>

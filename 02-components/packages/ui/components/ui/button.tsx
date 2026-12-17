@@ -1,4 +1,4 @@
-import { Slot } from '@radix-ui/react-slot';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
@@ -55,21 +55,15 @@ export type ButtonProps = React.ComponentProps<'button'> &
     icon?: React.ReactNode;
   };
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  loading = false,
-  icon,
-  disabled,
-  children,
-  ...props
-}: ButtonProps) {
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  { className, variant, size, asChild = false, loading = false, icon, disabled, children, ...props },
+  ref
+) {
   const Comp = asChild ? Slot : 'button';
 
   return (
     <Comp
+      ref={ref}
       data-slot="button"
       disabled={loading || disabled}
       className={cn(buttonVariants({ variant, size, loading, className }))}
@@ -88,9 +82,9 @@ function Button({
       ) : (
         icon
       )}
-      {children}
+      <Slottable>{children}</Slottable>
     </Comp>
   );
-}
+});
 
 export { Button, buttonVariants };

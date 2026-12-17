@@ -60,22 +60,40 @@
     { id: 'dialog', zh: '弹窗', en: 'Dialog', src: 'cn-dialog.tsx · com-confirm-dialog.tsx', guide: 'overlay',
       desc: '用于需要确认或集中填写、值得打断当前流程的任务；能就地完成的操作不用弹窗。危险操作的确认按钮用 destructive。',
       code: `import { ComConfirmDialog } from '@tier0/ui/components/com-confirm-dialog';\n\n<ComConfirmDialog title="断开数据源？" onSubmit={() => disconnect()} />` },
+    { id: 'status-dot', zh: '状态圆点', en: 'Status dot', src: 'ui/status-dot.tsx', guide: 'status',
+      desc: '用于设备运行状态与实时采集指示，写成「圆点 + 文字」；仅在实时运行态使用 pulse，不与 AntTag 同义叠加。',
+      code: `import { StatusDot } from '@tier0/ui/components/ui/status-dot';\n\n<StatusDot tone="success" label="运行中" pulse />\n<StatusDot tone="warning" label="温度偏高" />` },
+    { id: 'segmented', zh: '分段控件', en: 'Segmented', src: 'ui/segmented.tsx', guide: 'form',
+      desc: '用于在 2 到 5 个并列视图或时间范围之间直接切换，比下拉选择器更直观。',
+      code: `import { Segmented } from '@tier0/ui/components/ui/segmented';\n\n<Segmented value={range} onValueChange={setRange} options={[{ value: '1h', label: '近 1 小时' }, { value: '24h', label: '近 24 小时' }]} />` },
+    { id: 'key-value', zh: '键值对读数', en: 'Key-Value', src: 'ui/key-value.tsx', guide: 'metric',
+      desc: '用于设备属性与参数读数，支持行内与堆叠两种排布、单位后缀与缺失态占位。',
+      code: `import { KeyValue } from '@tier0/ui/components/ui/key-value';\n\n<KeyValue label="主轴温度" value="72.4" unit="°C" tone="warning" />\n<KeyValue layout="stacked" label="OEE" value="86.4" unit="%" tone="success" />` },
+    { id: 'steps', zh: '步骤条', en: 'Steps', src: 'ui/steps.tsx',
+      desc: '用于表达有先后顺序的配置或交付流程，支持 done / active / pending / error / unknown 状态。',
+      code: `import { Steps } from '@tier0/ui/components/ui/steps';\n\n<Steps items={[{ title: '接入数据源', status: 'done' }, { title: '语义建模', status: 'active' }, { title: '发布应用', status: 'pending' }]} />` },
+    { id: 'timeline', zh: '时间轴', en: 'Timeline', src: 'ui/timeline.tsx',
+      desc: '用于按时间顺序展示设备告警、Agent 执行与人工处置记录。',
+      code: `import { Timeline } from '@tier0/ui/components/ui/timeline';\n\n<Timeline items={[{ title: '自动派发点检工单 WO-1042', timestamp: '14:22:15', operator: 'Factory Agent', badge: 'Agent', tone: 'accent' }]} />` },
+    { id: 'empty-state', zh: '空状态与错误态', en: 'Empty state', src: 'ui/empty-state.tsx', guide: 'states',
+      desc: '空状态说明为什么空、下一步做什么；错误态写真实原因并提供「重试」。',
+      code: `import { EmptyState } from '@tier0/ui/components/ui/empty-state';\n\n<EmptyState title="还没有接入数据源" description="先添加一台 PLC 或业务系统。" action={<Button size="sm">新建数据源</Button>} />` },
   ];
 
   const SKILLS = [
     { id: 'tier0-design', zh: '总入口', desc: '任何 Tier0 设计任务都从这里开始：取舍顺序、场景判断、分阶段工作、品牌图形和海报做法。', typo: 'product' },
     { id: 'tier0-ui', zh: 'UI 界面', desc: '按设计系统生成产品界面和页面。', typo: 'product' },
     { id: 'tier0-web', zh: '官网', desc: '生成官网页面与区块。', typo: 'web' },
-    { id: 'tier0-slides', zh: 'Slides', desc: '生成符合品牌的演示文稿。', typo: 'web' },
+    { id: 'tier0-slides', zh: 'Slides', desc: '演示文稿样例，可按此标准生成新的 HTML PPT。', typo: 'web' },
     { id: 'tier0-ad-illustration', zh: '产品宣传图', desc: '按语言、投放尺寸和深浅配色制作产品宣传图，按业务选择真实界面或等距插画。', typo: 'web' },
     { id: 'tier0-marketing', zh: '宣传物料', desc: '生成社媒图、海报等宣传物料。', typo: 'web' },
   ];
   const NAV = [
     { zh: '', en: '', items: [['foundation', 'Foundation', 'Foundation']] },
-    { zh: 'Tokens', en: 'Tokens', items: [['color', '颜色', 'Color'], ['typography', '字体', 'Typography'], ['spacing', '间距与布局', 'Spacing & layout'], ['shape', '圆角、线宽与阴影', 'Radius, border & shadow'], ['motion', '动效', 'Motion', true]] },
+    { zh: 'Tokens', en: 'Tokens', items: [['color', '颜色', 'Color'], ['typography', '字体', 'Typography'], ['spacing', '间距与布局', 'Spacing & layout'], ['shape', '圆角、线宽与阴影', 'Radius, border & shadow'], ['motion', '动效', 'Motion']] },
     { zh: 'Components', en: 'Components', items: [['components', 'Tier0 平台组件', 'Tier0 platform'], ['scaffold', '模版应用脚手架', 'App template scaffold']] },
-    { zh: 'Brand', en: 'Brand', items: [['logo', 'Logo', 'Logo', true], ['texture', 'Texture', 'Texture', true], ['illustration', '插画与图形', 'Illustration'], ['templates', '品牌资产', 'Assets']] },
-    { zh: 'Skills', en: 'Skills', items: [['skills', 'AI 调用规则', 'AI guidelines'], ['designmd', 'DESIGN.md', 'DESIGN.md', true]] },
+    { zh: 'Brand', en: 'Brand', items: [['logo', 'Logo', 'Logo'], ['texture', 'Texture', 'Texture'], ['illustration', '插画与图形', 'Illustration'], ['templates', '品牌资产', 'Assets']] },
+    { zh: 'Skills', en: 'Skills', items: [['skills', 'AI 调用规则', 'AI guidelines'], ['designmd', 'DESIGN.md', 'DESIGN.md']] },
   ];
   const I18N = { tbd: { zh: 'TBD', en: 'TBD' }, copy: { zh: '复制', en: 'Copy' }, copied: { zh: '已复制', en: 'Copied' } };
 
@@ -371,12 +389,12 @@
   const repoCard = (href, icon, title, sub) => `<a class="repo-card" href="${href}" target="_blank" rel="noopener"><span class="rc-ic">${icon}</span><span class="rc-tx"><b>${title}</b><small>${sub}</small></span><span class="rc-go">${I.arrow}</span></a>`;
   function vScaffold() {
     return docHead('模版应用脚手架', '用来生成平台应用模版的组件。')
-      + `<div class="repo-row">${repoCard(SCAFFOLD_REPO, I.github, '代码仓库', 'FREEZONEX/Tier0-App-Scaffold')}${repoCard(asset('scaffold-v1d79854/index.html'), I.open, '组件门户', '在新窗口中打开')}</div>`
+      + `<div class="repo-row">${repoCard(SCAFFOLD_REPO, I.github, '代码仓库', 'FREEZONEX/Tier0-App-Scaffold')}${repoCard(asset('scaffold-v0f30846/index.html'), I.open, '组件门户', '在新窗口中打开')}</div>`
       + `<div class="sc-frame" id="sc-frame"><div class="sc-empty" hidden><p>组件预览暂时无法加载，请在代码仓库中查看。</p></div></div>`;
   }
   function mountScaffold() {
     const box = document.getElementById('sc-frame'); if (!box) return;
-    const packed = asset('scaffold-v1d79854/single.html'); const src = packed.startsWith('data:') ? packed : asset('scaffold-v1d79854/index.html');
+    const packed = asset('scaffold-v0f30846/single.html'); const src = packed.startsWith('data:') ? packed : asset('scaffold-v0f30846/index.html');
     const show = () => box.insertAdjacentHTML('afterbegin', `<iframe title="应用脚手架组件预览" src="${src}" loading="lazy"></iframe>`);
     if (src.startsWith('data:')) return show();
     if (location.protocol === 'file:') { box.querySelector('.sc-empty').hidden = false; return; }
@@ -600,6 +618,7 @@
       + sec('card', '名片', '1052 × 662（约 89 × 56 mm，300 dpi），正面放个人信息，背面放品牌。', card)
       + sec('signature', '邮件签名', '650 × 165，左侧品牌面，右侧联系信息；版式取自 Figma 邮件模版。', vSignature())
       + sec('materials', '宣传物料', '源文件在 Figma「Tier0 设计素材」。换平台尺寸时保留同一套结构，按画幅重新排，不拉伸原图。', tpl)
+      + sec('slides', '演示文稿', '《Tier0 产品介绍》中英文 16:9 交互式 HTML PPT，支持方向键翻页、目录索引、动效开关、全屏演讲与 PDF 打印。', slidesShowcase('tpl'))
       + sec('sizes', '各平台尺寸', '', sizes);
   }
   const imgCache = {};
@@ -839,18 +858,18 @@
   ];
   const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   const logoSvg = cls => `<svg class="t0-logo ${cls || ''}" viewBox="-4 -4 513 133" role="img" aria-label="Tier0"><g class="lg-all">${LOGO_P.map(([k, d]) => `<path class="lg-${k}" d="${d}" pathLength="1"/>`).join('')}<circle class="lg-ring" cx="458" cy="62" r="9"/><circle class="lg-ring" cx="458" cy="62" r="9"/><rect class="lg-dot" x="449" y="53" width="18" height="18"/></g></svg>`;
-  // 时间轴（毫秒），网页动画与 Lottie 导出共用
-  const LG = { MID: -206, T0X: 302, T0MID: -151, DOT_IN: 240, HALO: [200, 900], HALO_D: 1500, Z_AT: 1500, Z_D: 1000, T_AT: 2950, SHIFT: [2600, 3000], OPEN: 3500, OPEN_D: 800, IER_AT: 4250, IER_GAP: 110, FLICK_D: 420, END: 5000 };
-  const EZ = { std: [0.4, 0, 0.2, 1], enter: [0, 0, 0.2, 1] };
+  // 时间轴（毫秒），网页动画与 Lottie 导出共用：2.65s 紧凑工程节奏（单点信号 → 描 0 → 组 T0 → 展开 Tier0）
+  const LG = { MID: -206, T0X: 302, T0MID: -151, DOT_IN: 160, DOT_D: 920, HALO: [120, 460], HALO_D: 900, Z_AT: 520, Z_D: 720, T_AT: 1240, SHIFT: [1120, 1460], OPEN: 1600, OPEN_D: 520, IER_AT: 1960, IER_GAP: 80, FLICK_D: 320, END: 2650 };
+  const EZ = { std: [0.4, 0.14, 0.3, 1], enter: [0.22, 1, 0.36, 1] };
   const cb = a => `cubic-bezier(${a.join(',')})`;
-  // 闪动：只改透明度，像信号接通时的明灭
-  const FLICK = [[0, 0], [0.2, 1], [0.4, 0.15], [0.6, 1], [0.75, 0.5], [1, 1]];
+  // 字母锁定：克制微升 + 清晰点亮，无廉价闪烁与回弹
+  const FLICK = [[0, 0], [0.45, 0.88], [1, 1]];
   function playLogo(svg) {
     if (!svg || !svg.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const q = c => svg.querySelector(c), qa = c => [...svg.querySelectorAll(c)];
     svg.getAnimations({ subtree: true }).forEach(a => a.cancel());
     const A = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'both' }, o));
-    const fl = FLICK.map(([o, v]) => ({ offset: o, opacity: v }));
+    const lockIn = [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }];
     const total = LG.OPEN + LG.OPEN_D;
     A(q('.lg-all'), [
       { transform: `translateX(${LG.MID}px)` },
@@ -859,25 +878,35 @@
       { transform: `translateX(${LG.T0MID}px)`, offset: LG.OPEN / total, easing: cb(EZ.std) },
       { transform: 'none' },
     ], { duration: total });
-    // 1. 数据点：出现后轻轻呼吸两次，像在加载；描 0 时收起
+    // 1. 数据点：利落亮起并轻脉冲一次，0 描出时收起
     A(q('.lg-dot'), [
-      { transform: 'scale(0)', opacity: 1, easing: cb(EZ.enter) },
-      { transform: 'scale(1)', offset: 0.1, easing: 'ease-in-out' },
-      { transform: 'scale(0.78)', offset: 0.3, easing: 'ease-in-out' },
-      { transform: 'scale(1)', offset: 0.5, easing: 'ease-in-out' },
-      { transform: 'scale(0.78)', offset: 0.7, easing: 'ease-in-out' },
-      { transform: 'scale(1)', opacity: 1, offset: 0.82, easing: cb(EZ.std) },
-      { transform: 'scale(0.4)', opacity: 0 },
-    ], { duration: 2200 });
-    // 2. 信号：柔和的光晕向外散开，不画硬边圆环
-    qa('.lg-ring').forEach((r, n) => A(r, [{ transform: 'scale(1)', opacity: 0.8, strokeWidth: 3 }, { transform: 'scale(2.6)', opacity: 0.45, strokeWidth: 1.5, offset: 0.35 }, { transform: 'scale(5)', opacity: 0, strokeWidth: 0.5 }], { duration: LG.HALO_D, delay: LG.HALO[n], easing: cb(EZ.enter), fill: 'none' }));
-    // 3. 描出 0
-    A(q('.lg-z'), [{ strokeDashoffset: 1, strokeWidth: 3, fillOpacity: 0 }, { strokeDashoffset: 0, strokeWidth: 3, fillOpacity: 0, offset: 0.75 }, { strokeDashoffset: 0, strokeWidth: 0, fillOpacity: 1 }], { duration: LG.Z_D, delay: LG.Z_AT, easing: cb(EZ.std) });
-    // 4. T 闪动出现组成 T0；展开时回到原位
-    A(q('.lg-t'), [{ transform: `translateX(${LG.T0X}px)` }, { transform: `translateX(${LG.T0X}px)`, offset: LG.OPEN / total, easing: cb(EZ.std) }, { transform: 'none' }], { duration: total });
-    A(q('.lg-t'), fl, { duration: LG.FLICK_D, delay: LG.T_AT, easing: 'linear' });
-    // 5. T 回到原位后，I、E、R 依次闪动出现，不与 T 重叠
-    ['.lg-i', '.lg-e', '.lg-r'].forEach((c, n) => A(q(c), fl, { duration: LG.FLICK_D, delay: LG.IER_AT + n * LG.IER_GAP, easing: 'linear' }));
+      { transform: 'scale(0)', opacity: 0, easing: cb(EZ.enter) },
+      { transform: 'scale(1)', opacity: 1, offset: 0.18, easing: 'ease-in-out' },
+      { transform: 'scale(0.84)', opacity: 1, offset: 0.48, easing: 'ease-in-out' },
+      { transform: 'scale(1)', opacity: 1, offset: 0.72, easing: cb(EZ.std) },
+      { transform: 'scale(0.35)', opacity: 0 },
+    ], { duration: LG.DOT_D });
+    // 2. 信号环：两圈细描边脉冲向外扩散消散
+    qa('.lg-ring').forEach((r, n) => A(r, [
+      { transform: 'scale(1)', opacity: 0.75, strokeWidth: 2 },
+      { transform: 'scale(2.8)', opacity: 0.35, strokeWidth: 1.2, offset: 0.42 },
+      { transform: 'scale(5.2)', opacity: 0, strokeWidth: 0.4 },
+    ], { duration: LG.HALO_D, delay: LG.HALO[n], easing: cb(EZ.enter), fill: 'none' }));
+    // 3. 描出 0 并平滑填充
+    A(q('.lg-z'), [
+      { strokeDashoffset: 1, strokeWidth: 2.8, fillOpacity: 0 },
+      { strokeDashoffset: 0, strokeWidth: 2.8, fillOpacity: 0, offset: 0.72 },
+      { strokeDashoffset: 0, strokeWidth: 0, fillOpacity: 1 },
+    ], { duration: LG.Z_D, delay: LG.Z_AT, easing: cb(EZ.std) });
+    // 4. T 锁定出现组成 T0，随后平滑展开到完整字距
+    A(q('.lg-t'), [
+      { transform: `translateX(${LG.T0X}px)` },
+      { transform: `translateX(${LG.T0X}px)`, offset: LG.OPEN / total, easing: cb(EZ.std) },
+      { transform: 'none' },
+    ], { duration: total });
+    A(q('.lg-t'), [{ opacity: 0 }, { opacity: 1 }], { duration: LG.FLICK_D, delay: LG.T_AT, easing: cb(EZ.enter) });
+    // 5. 展开过程中 I、E、R 依次利落落位
+    ['.lg-i', '.lg-e', '.lg-r'].forEach((c, n) => A(q(c), lockIn, { duration: LG.FLICK_D, delay: LG.IER_AT + n * LG.IER_GAP, easing: cb(EZ.enter) }));
   }
 
   // ---------- 导出：透明底 WebM 与 Lottie ----------
@@ -947,11 +976,11 @@
       fill(C.zero, kf([[0, 0, 'hold'], [zDraw, 0, EZ.std], [zEnd, 100]])), tr()] }]));
     const dotA = [458, 62, 0];
     layers.push(layer('dot', [{ ty: 'gr', it: [{ ty: 'rc', p: st([0, 0]), s: st([18, 18]), r: st(0) }, fill(C.zero), tr()] }], { p: st(dotA),
-      s: kf([[0, [0, 0, 100], EZ.enter], [220, [100, 100, 100], 'linear'], [660, [78, 78, 100], 'linear'], [1100, [100, 100, 100], 'linear'], [1540, [78, 78, 100], 'linear'], [1800, [100, 100, 100], EZ.std], [2200, [40, 40, 100]]]),
-      o: kf([[0, 100, 'hold'], [1800, 100, EZ.std], [2200, 0]]) }));
+      s: kf([[0, [0, 0, 100], EZ.enter], [165, [100, 100, 100], 'linear'], [440, [84, 84, 100], 'linear'], [660, [100, 100, 100], EZ.std], [LG.DOT_D, [35, 35, 100]]]),
+      o: kf([[0, 0, EZ.enter], [165, 100, 'hold'], [660, 100, EZ.std], [LG.DOT_D, 0]]) }));
     LG.HALO.forEach((at, n) => layers.push(layer('signal ' + (n + 1), [{ ty: 'gr', it: [{ ty: 'el', p: st([0, 0]), s: st([18, 18]) }, { ty: 'st', c: st(rgb(C.zero)), o: st(100), w: kf([[0, 1.5, 'hold'], [at, 1.5, EZ.enter], [at + LG.HALO_D, 0.05]]), lc: 2, lj: 2 }, tr()] }], { p: st(dotA),
-      s: kf([[0, [100, 100, 100], 'hold'], [at, [100, 100, 100], EZ.enter], [at + LG.HALO_D, [500, 500, 100]]]),
-      o: kf([[0, 0, 'hold'], [at, 80, EZ.enter], [at + LG.HALO_D, 0]]) })));
+      s: kf([[0, [100, 100, 100], 'hold'], [at, [100, 100, 100], EZ.enter], [at + LG.HALO_D, [520, 520, 100]]]),
+      o: kf([[0, 0, 'hold'], [at, 75, EZ.enter], [at + LG.HALO_D, 0]]) })));
     const json = { v: '5.7.4', fr: FR, ip: 0, op: f(LG.END), w: 1200, h: 400, nm: 'Tier0 logo', ddd: 0, assets: [], layers };
     download(new Blob([JSON.stringify(json)], { type: 'application/json' }), `tier0-logo-${theme}.json`);
   }
@@ -959,13 +988,26 @@
   let lgTheme = 'light';
   function vLogo() {
     return docHead('Logo', 'Tier0 Logo 与动效。页面上一律用 SVG。')
-      + sec('motion', '动效', '从一个数据点开始，长成完整的 Tier0：数据只接一次，之后到处可用。节奏克制，只有明灭和位移，没有回弹和炫光。用于开场、视频和演示。', `<div class="spec"><div class="spec-body logo-mo">${logoSvg('play')}</div><div class="spec-foot"><span class="lg-exp"><button type="button" class="ui-btn outline" data-logo-replay>${I.replay}重播</button><span class="spacer"></span><details class="menu"><summary class="ui-btn outline">${I.download}导出<svg class="rb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></summary><div class="menu-pop">${[['light', '亮色'], ['dark', '暗色']].map(([t, n]) => `<span class="menu-h">${n}</span><button type="button" data-logo-webm="${t}">透明视频 WebM<small>1920×1080</small></button><button type="button" data-logo-lottie="${t}">Lottie JSON<small>1200×400 · 60fps</small></button>`).join('')}</div></details></span></div></div>`)
+      + sec('motion', '动效', '从一个数据点开始，长成完整的 Tier0：数据只接一次，之后到处可用。节奏紧凑克制，没有回弹和炫光，适用于开场、视频和演示。', `<div class="spec"><div class="spec-body logo-mo${lgTheme === 'dark' ? ' on-dark' : ''}">${logoSvg('play')}</div><div class="spec-foot"><span class="lg-exp"><button type="button" class="ui-btn outline" data-logo-replay>${I.replay}重播</button>${seg('lgtheme', [['light', '亮底'], ['dark', '暗底']], lgTheme)}<span class="spacer"></span><details class="menu"><summary class="ui-btn outline">${I.download}导出<svg class="rb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6l4 4 4-4"/></svg></summary><div class="menu-pop">${[['light', '亮色'], ['dark', '暗色']].map(([t, n]) => `<span class="menu-h">${n}</span><button type="button" data-logo-webm="${t}">透明视频 WebM<small>1920×1080</small></button><button type="button" data-logo-lottie="${t}">Lottie JSON<small>1200×400 · 60fps</small></button>`).join('')}</div></details></span></div></div>`)
       + sec('variants', '版本', '', `<div class="logo-grid">${LOGOS.map(([f, n, bg]) => `<div class="logo-card"><div class="stage" style="background:${bg}"><img alt="Tier0 ${n}" src="${asset('03-brand/logo/assets/' + f)}"></div><div class="foot"><span>${n}<span class="muted"> · ${bg}</span></span><a class="ui-btn ghost" href="${asset('03-brand/logo/assets/' + f)}" download="${f}">${I.download}下载 SVG</a></div></div>`).join('')}</div>`);
   }
 
   // ---------- skills ----------
   const sk = { id: 'tier0-design', brief: '做一页展示 Line-01 实时状态的看板' };
   const adBrief = '用随附的 WMS 文案做中英双语批次追溯广告，黑白各一套。每套含一张横版和四张轮播，导出 PDF。';
+  const slidesBrief = '按《Tier0 产品介绍》基准做一份 10 页智能质检方案 HTML PPT（中英双语），包含暗色封面封底、亮色内容页、架构流向动效与客户案例。';
+  const SLIDE_DECKS = {
+    zh: { file: 'slides/Tier0-Product-Overview-ZH.html', title: 'Tier0 产品介绍 · 中文版', meta: '14 页 · 1920×1080' },
+    en: { file: 'slides/Tier0-Product-Overview-EN.html', title: 'Tier0 Product Overview · EN', meta: '14 slides · 1920×1080' },
+  };
+  let slidesLang = 'zh';
+  function slidesShowcase(scope = 'sk') {
+    const cur = SLIDE_DECKS[slidesLang] || SLIDE_DECKS.zh;
+    const src = asset(cur.file);
+    const bar = `<div class="slides-deck-bar"><div class="slides-deck-info"><strong>演示文稿样例</strong><span data-slides-meta>${esc(cur.title)} · ${esc(cur.meta)}</span></div><div class="slides-deck-actions">${seg('slidelang', [['zh', '中'], ['en', 'EN']], slidesLang)}<a class="icon-btn slides-open-btn" data-slides-open href="${src}" target="_blank" rel="noopener" data-tip="新窗口打开" aria-label="新窗口打开">${I.open}</a></div></div>`;
+    const stage = `<div class="slides-deck-stage"><iframe data-slides-frame src="${src}" title="${esc(cur.title)}" allowfullscreen loading="lazy"></iframe></div>`;
+    return `<div class="slides-deck">${bar}${stage}</div>`;
+  }
   function adShowcase() {
     const examples = [
       ['factory-agent', '工厂 Agent', '中文 · 横版', '从设备停机追到受影响的工单。', 1280, 720],
@@ -982,18 +1024,40 @@
     if (s.id === 'tier0-ad-illustration') {
       return `$${s.id}\n\n${sk.brief || adBrief}\n\n依照工厂产品广告母版排版，逐页检查译文、图文含义、安全边距和导出分页。`;
     }
+    if (s.id === 'tier0-slides') {
+      return `$${s.id}\n\n需求：${sk.brief || slidesBrief}\n\n要求：\n- 先读 .agents/skills/tier0-slides/SKILL.md、.agents/skills/tier0-design/SKILL.md 和 DESIGN.md\n- 以《Tier0 产品介绍》中英文版（14 页）为基准：1920×1080 单文件自包含 HTML、暗色封面/封底 + 亮色内容页\n- 严格使用基准配色（--ink #050B14、--hit #B2ED1D、--green #73B200、--pale #F7FDE8）与 Inter / IBM Plex Sans SC 字阶\n- 按 cubic-bezier(.22, 1, .36, 1) 实现入场与交互动效，配齐底栏控制（翻页、分组目录、动效开关 B、全屏）和 16:9 打印样式\n- 对照 .agents/skills/tier0-slides/gotchas.md 完成自查`;
+    }
     return `/${s.id}\n\n需求：${sk.brief}\n\n要求：\n- 先读 .agents/skills/tier0-design/SKILL.md，再读 DESIGN.md\n- 产品界面用 02-components 里的 @tier0/ui 组件，用法见 02-components/guidelines\n- 颜色、字体、间距只用 DESIGN.md 里的 token\n- 原型的状态切换放进右下角「原型控制」\n- 完成后对照 DESIGN.md 的 Do's and Don'ts 和 skill 的自查清单检查`;
   }
   function vSkills() {
     const s = SKILLS.find(x => x.id === sk.id);
     const ad = s.id === 'tier0-ad-illustration';
+    const sl = s.id === 'tier0-slides';
     const path = '.agents/skills/' + s.id + '/';
-    return `<div class="sk-page"><nav aria-label="选择 Skill">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</nav>
-      <header class="sk-heading"><h1>${ad ? '产品宣传图' : esc(s.zh)}</h1><p>${esc(s.desc)}</p></header>
-      ${ad ? adShowcase() : ''}
-      <section class="sk-use"><div><h2>调用 Skill</h2><code>$${esc(s.id)}</code><p>${ad ? '附上产品文案或界面截图，指定语言、配色和画幅。整套 PDF 包含一张横版和四页轮播。' : '填写需求，将生成的指令复制到 AI 对话中。'}</p></div>
-      <div data-skill-editor data-brief="${esc(sk.brief)}" data-example="${esc(ad ? adBrief : '描述你要制作的内容')}" data-prompt="${esc(skPrompt())}"></div></section>
-      <details class="sk-files"><summary>查看技能文件</summary>${codeBlock(ad ? path + 'SKILL.md' : path + '\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md')}</details></div>`;
+    const useDesc = ad
+      ? '附上产品文案或界面截图，指定语言、配色和画幅。'
+      : sl
+      ? '写明演示主题、页数和语言，按上方样例规范生成新的 HTML PPT。'
+      : '填写需求，将生成的指令复制到 AI 对话中。';
+    const filesTree = ad
+      ? path + 'SKILL.md'
+      : sl
+      ? path + '\n├── SKILL.md\n├── gotchas.md\n└── README.md'
+      : path + '\n├── SKILL.md\n├── references/\n├── assets/\n├── examples/\n└── gotchas.md';
+    return `<div class="sk-page">
+      <nav class="sk-tabs" aria-label="选择 Skill">${seg('skill', SKILLS.map(x => [x.id, x.zh]), sk.id)}</nav>
+      <header class="sk-heading">
+        <div><h1>${ad ? '产品宣传图' : esc(s.zh)}</h1><p>${esc(s.desc)}</p></div>
+        <button type="button" class="sk-cmd-chip" data-copy="$${esc(s.id)}" title="复制调用名"><code>$${esc(s.id)}</code>${I.copy}</button>
+      </header>
+      ${ad ? adShowcase() : sl ? slidesShowcase('sk') : ''}
+      <section class="sk-card">
+        <div class="sk-card-head">
+          <div><h2>调用 Skill</h2><p>${useDesc}</p></div>
+        </div>
+        <div class="sk-card-body" data-skill-editor data-brief="${esc(sk.brief)}" data-example="${esc(ad ? adBrief : sl ? slidesBrief : '描述你要制作的内容')}" data-prompt="${esc(skPrompt())}" data-files="${esc(filesTree)}"></div>
+      </section>
+    </div>`;
   }
 
   function vSoon(id) {
@@ -1195,19 +1259,29 @@
       return `<div class="ms-row" data-ms-in="${parseFloat(d)}" data-ms-out="${parseFloat(x)}" data-ms-ein="${moCb(moVal(M, v.enter))}" data-ms-eout="${moCb(moVal(M, v.exit))}" data-ms-kind="${k}"><code>surface.${k}</code><span>${esc(o.$description)}</span><span class="ms-t">进入 ${d}<br>退出 ${x}</span><span class="ms-demo" data-k="${k}">${({ hover: '<button type="button" class="ms-btn">保存</button>', disclosure: '<div class="ms-acc"><div class="ms-acc-h">CNC-03 <span>›</span></div><div class="ms-acc-b">主轴温度 72.4 °C</div></div>', contextual: '<div class="ms-tip-wrap"><span class="ms-tip">阈值 80 °C</span><span class="ms-ic">i</span></div>', invoke: '<div class="ms-dlg-wrap"><div class="ms-mask"></div><div class="ms-dlg"><b>停机？</b><span>确认 取消</span></div></div>', panel: '<div class="ms-pan-wrap"><div class="ms-pan">详情</div></div>', notify: '<div class="ms-toast-wrap"><div class="ms-toast">已导出</div></div>', data: '<div class="ms-data"><b>72.4</b> °C</div>' })[k] || '<i></i>'}</span><button type="button" class="icon-btn" data-ms-play aria-label="播放">${I.replay}</button></div>`; }).join('');
     return `<div class="ms-list">${rows}</div>`;
   }
-  function playMm(card) { const i = card.querySelector('.mm-track i'); i.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${card.querySelector('.mm-track').clientWidth - 24}px)` }], { duration: +card.dataset.mmDur, easing: card.dataset.mmEz, fill: 'forwards' }); }
+  function playMm(card) {
+    const i = card.querySelector('.mm-track i');
+    const dist = Math.max(0, card.querySelector('.mm-track').clientWidth - 24);
+    const dur = +card.dataset.mmDur, ez = card.dataset.mmEz;
+    i.getAnimations().forEach(a => a.cancel());
+    i.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dist}px)` }], { duration: dur, easing: ez, fill: 'forwards' })
+      .finished.then(() => new Promise(r => setTimeout(r, 450)))
+      .then(() => i.animate([{ transform: `translateX(${dist}px)` }, { transform: 'translateX(0)' }], { duration: dur, easing: ez, fill: 'forwards' }))
+      .catch(() => {});
+  }
   function playMs(row) {
     const d = row.dataset, k = d.msKind, box = row.querySelector('.ms-demo');
+    box.getAnimations({ subtree: true }).forEach(a => a.cancel());
     const IN = { duration: +d.msIn, easing: d.msEin, fill: 'forwards' }, OUT = { duration: +d.msOut, easing: d.msEout, fill: 'forwards' };
-    const pair = (el, from, to) => el.animate([from, to], IN).finished.then(() => new Promise(r => setTimeout(r, 900))).then(() => el.animate([to, from], OUT));
+    const pair = (el, from, to) => el.animate([from, to], IN).finished.then(() => new Promise(r => setTimeout(r, 900))).then(() => el.animate([to, from], OUT)).catch(() => {});
     const q = c => box.querySelector(c);
     if (k === 'hover') return pair(q('.ms-btn'), { backgroundColor: 'var(--background)' }, { backgroundColor: 'var(--muted)' });
-    if (k === 'disclosure') { q('.ms-acc-h span').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(90deg)' }], IN); return pair(q('.ms-acc-b'), { opacity: 0, transform: 'scaleY(0)' }, { opacity: 1, transform: 'scaleY(1)' }); }
+    if (k === 'disclosure') { pair(q('.ms-acc-h span'), { transform: 'rotate(0deg)' }, { transform: 'rotate(90deg)' }); return pair(q('.ms-acc-b'), { opacity: 0, transform: 'scaleY(0)' }, { opacity: 1, transform: 'scaleY(1)' }); }
     if (k === 'contextual') return pair(q('.ms-tip'), { opacity: 0, transform: 'translateX(-50%) scale(0.96)' }, { opacity: 1, transform: 'translateX(-50%) scale(1)' });
     if (k === 'invoke') { pair(q('.ms-mask'), { opacity: 0 }, { opacity: 1 }); return pair(q('.ms-dlg'), { opacity: 0, transform: 'translate(-50%, -50%) scale(0.98)' }, { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' }); }
     if (k === 'panel') return pair(q('.ms-pan'), { transform: 'translateX(100%)' }, { transform: 'translateX(0)' });
     if (k === 'notify') return pair(q('.ms-toast'), { opacity: 0, transform: 'translate(-50%, 8px)' }, { opacity: 1, transform: 'translate(-50%, 0)' });
-    if (k === 'data') { const b = q('b'); b.textContent = b.textContent === '72.4' ? '72.6' : '72.4'; return q('.ms-data').animate([{ backgroundColor: 'var(--accent)' }, { backgroundColor: 'transparent' }], { duration: +d.msIn * 3, easing: d.msEin }); }
+    if (k === 'data') { const b = q('b'); b.textContent = b.textContent === '72.4' ? '72.6' : '72.4'; return q('.ms-data').animate([{ backgroundColor: 'var(--highlight-subtle)' }, { backgroundColor: 'transparent' }], { duration: +d.msIn * 2.5, easing: d.msEin }); }
   }
 
 
@@ -1310,9 +1384,19 @@
       if (k === 'txgroup') { txGroup = v; return route(true); }
       if (k === 'labcolor') { lab.color = v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); return; }
       if (k === 'labsrc') { labUseSrc(v); sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); return; }
-      if (k === 'lgtheme') { lgTheme = v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); const st = document.querySelector('.logo-mo'); if (st) st.classList.toggle('on-dark', v === 'dark'); return; }
+      if (k === 'lgtheme') { lgTheme = v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); const st = document.querySelector('.logo-mo'); if (st) { st.classList.toggle('on-dark', v === 'dark'); playLogo(st.querySelector('.t0-logo')); } return; }
+      if (k === 'slidelang') {
+        slidesLang = v;
+        sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg)));
+        const cur = SLIDE_DECKS[slidesLang] || SLIDE_DECKS.zh, src = asset(cur.file);
+        const deck = sg.closest('.slides-deck') || document;
+        const fr = deck.querySelector('[data-slides-frame]'); if (fr) { fr.src = src; fr.title = cur.title; }
+        const mt = deck.querySelector('[data-slides-meta]'); if (mt) mt.textContent = `${cur.title} · ${cur.meta}`;
+        const op = deck.querySelector('[data-slides-open]'); if (op) op.href = src;
+        return;
+      }
       if (k === 'tyfam') ty.fam = v; if (k === 'tyset') ty.set = v; if (k === 'ctheme') compTheme = v; if (k === 'skill') {
-        if (sk.brief === '做一页展示 Line-01 实时状态的看板' && v === 'tier0-ad-illustration') sk.brief = '';
+        if (sk.brief === '做一页展示 Line-01 实时状态的看板' && (v === 'tier0-ad-illustration' || v === 'tier0-slides')) sk.brief = '';
         sk.id = v;
       }
       return route(true);
@@ -1367,8 +1451,9 @@
 
   (async function start() {
     renderShell();
-    if (new URLSearchParams(location.search).get('skill') === 'tier0-ad-illustration' && (!location.hash || location.hash === '#skills')) {
-      sk.id = 'tier0-ad-illustration';
+    const qSkill = new URLSearchParams(location.search).get('skill');
+    if ((qSkill === 'tier0-ad-illustration' || qSkill === 'tier0-slides') && (!location.hash || location.hash === '#skills')) {
+      sk.id = qSkill;
       sk.brief = '';
       history.replaceState(null, '', '#skills');
     } else if (!location.hash) {

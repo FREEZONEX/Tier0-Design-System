@@ -7,7 +7,7 @@ AI 调用规则。把 `00-foundation`、`01-tokens`、`02-components`、`03-bran
 | [`tier0-design`](tier0-design/SKILL.md) | 全部 | 总入口：品牌语境、取舍顺序、场景判断、分阶段工作、品牌图形和海报做法；规范数值在根目录 `DESIGN.md` |
 | [`tier0-ui`](tier0-ui/) | UI 界面 | 生成产品界面和页面 |
 | [`tier0-web`](tier0-web/) | 官网 | 生成官网页面与区块 |
-| [`tier0-slides`](tier0-slides/) | Slides | 生成 PPT / Slides |
+| [`tier0-slides`](tier0-slides/SKILL.md) | Slides | 以《Tier0 产品介绍》中英文版为基准，生成带工程动效的 16:9 HTML PPT / Slides |
 | [`tier0-marketing`](tier0-marketing/) | 宣传物料 | 生成社媒图、海报等宣传物料 |
 | [`tier0-ad-illustration`](tier0-ad-illustration/SKILL.md) | 产品宣传图 | 多语言、跨平台尺寸、黑白配色与业务插画 |
 

@@ -219,6 +219,9 @@ const themeToken = {
       // headerFilterHoverBg: 'var(--tier0-bg-accent)',
       headerSortHoverBg: 'var(--tier0-bg-accent)',
       headerSortActiveBg: 'var(--tier0-bg-accent)',
+      // antd 用 colorBgContainer 混色推导这两项，CSS 变量解析不了会得到纯黑，必须显式给值。
+      fixedHeaderSortActiveBg: 'var(--tier0-bg-accent)',
+      footerBg: 'var(--tier0-bg-color)',
       bodySortBg: 'var(--tier0-bg-tertiary)',
       borderColor: 'var(--tier0-border)',
       cellPaddingInlineSM: 16,

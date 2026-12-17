@@ -5,13 +5,45 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { cn } from '@tier0/utils';
+import { PortalHost } from './portal-host';
+
+type InputModality = 'keyboard' | 'pointer';
+
+const MODIFIER_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta']);
+
+let lastInputModality: InputModality = 'pointer';
+let modalityListenersBound = false;
+
+function markPointerModality() {
+  lastInputModality = 'pointer';
+}
+
+function markKeyboardModality(event: KeyboardEvent) {
+  if (!event.key || MODIFIER_KEYS.has(event.key)) return;
+  lastInputModality = 'keyboard';
+}
+
+function ensureInputModalityListeners() {
+  if (modalityListenersBound || typeof window === 'undefined') return;
+  modalityListenersBound = true;
+  const listenerOptions: AddEventListenerOptions = { capture: true, passive: true };
+  window.addEventListener('pointerdown', markPointerModality, listenerOptions);
+  window.addEventListener('mousedown', markPointerModality, listenerOptions);
+  window.addEventListener('touchstart', markPointerModality, listenerOptions);
+  window.addEventListener('keydown', markKeyboardModality, listenerOptions);
+}
 
 function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  React.useEffect(() => {
+    ensureInputModalityListeners();
+  }, []);
+
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
 }
 
-function DropdownMenuPortal({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
-  return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
+function DropdownMenuPortal({ container, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
+  const host = React.useContext(PortalHost);
+  return <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" container={container ?? host} {...props} />;
 }
 
 function DropdownMenuTrigger({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -22,16 +54,35 @@ function DropdownMenuContent({
   className,
   sideOffset = 4,
   container,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
   /** Portal 挂载点透传（缺省=radix 默认 body，行为不变）；非 dashboard 宿主的作用域容器注入口。 */
   container?: HTMLElement | null;
 }) {
+  const host = React.useContext(PortalHost);
+
+  React.useEffect(() => {
+    ensureInputModalityListeners();
+  }, []);
+
+  // 鼠标/触摸关闭菜单时不自动把焦点还给触发按钮，避免触发按钮残留 focus-visible 焦点框；
+  // 键盘操作关闭时保持 Radix 默认回焦，确保键盘无障碍导航正常。
+  const handleCloseAutoFocus: React.ComponentProps<typeof DropdownMenuPrimitive.Content>['onCloseAutoFocus'] = (
+    event
+  ) => {
+    onCloseAutoFocus?.(event);
+    if (!event.defaultPrevented && lastInputModality !== 'keyboard') {
+      event.preventDefault();
+    }
+  };
+
   return (
-    <DropdownMenuPrimitive.Portal container={container ?? undefined}>
+    <DropdownMenuPrimitive.Portal container={container ?? host}>
       <DropdownMenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
+        onCloseAutoFocus={handleCloseAutoFocus}
         className={cn(
           'bg-popover text-popover-foreground data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-[8rem] origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border p-1 shadow-md',
           className

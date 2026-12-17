@@ -214,7 +214,6 @@ export default function CnPagination({
           <span className="text-sm">{t('ui.pagination.goTo')}</span>
           <Input
             ref={goToPageInputRef}
-            // type="number"
             value={goToPage}
             onChange={(e) => setGoToPage(e.target.value)}
             onKeyPress={handleKeyPress}

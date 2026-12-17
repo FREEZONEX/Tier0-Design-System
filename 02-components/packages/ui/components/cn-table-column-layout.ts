@@ -98,9 +98,12 @@ export function useCnTableColumnLayout<TColumn extends CnTableColumnLike>({
             ? Math.max((containerWidth * percentWidth) / 100, column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH)
             : (measuredWidth ?? null));
       const resolvedStyleWidth =
-        enabled && widthPx !== null
-          ? `${Math.round(widthPx)}px`
-          : (runtimeWidth ?? width ?? (measuredWidth ? `${measuredWidth}px` : 'auto'));
+        // 测量值只用于启动拖拽；自适应列不能因此锁死首屏宽度。
+        runtimeWidth === undefined && width === undefined
+          ? 'auto'
+          : enabled && widthPx !== null
+            ? `${Math.round(widthPx)}px`
+            : (runtimeWidth ?? width ?? 'auto');
 
       return {
         key,
@@ -244,7 +247,7 @@ export function useCnTableColumnLayout<TColumn extends CnTableColumnLike>({
     if (!areWidthMapsEqual(nextMeasuredWidths, measuredWidths)) {
       setMeasuredWidths(nextMeasuredWidths);
     }
-  }, [columns, enabled, hasUserResizedColumns, measuredWidths, runtimeWidths]);
+  }, [columns, containerWidth, enabled, hasUserResizedColumns, measuredWidths, runtimeWidths]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -348,7 +351,10 @@ export function useCnTableColumnLayout<TColumn extends CnTableColumnLike>({
   const startResize = (column: TColumn, index: number, event: React.PointerEvent<HTMLButtonElement>) => {
     const layout = columnLayoutMap[column.dataIndex];
     if (!enabled || !layout?.isResizable || layout.widthPx === null) return;
-    const startWidth = layout.widthPx;
+    // 其他列拖拽后，自适应列的实际宽度可能已变化，不能继续使用旧测量值。
+    const currentWidth = event.currentTarget.closest('th')?.getBoundingClientRect().width;
+    const startWidth =
+      currentWidth !== undefined && Number.isFinite(currentWidth) && currentWidth > 0 ? currentWidth : layout.widthPx;
 
     // 从首次拖拽开始，这一列就进入 runtime px 模式；
     // 对百分比列来说，这一步等价于“保留当前视觉宽度，然后按 px 继续拖”。

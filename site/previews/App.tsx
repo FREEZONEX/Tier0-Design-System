@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { CircleAlert, Copy, Info, Plus, Search, Trash2 } from 'lucide-react';
+import { CircleAlert, Copy, Database, Info, Plus, Search, Trash2 } from 'lucide-react';
 import { Button } from '@tier0/ui/components/ui/button';
 import { Input } from '@tier0/ui/components/ui/input';
 import { Textarea } from '@tier0/ui/components/ui/textarea';
@@ -23,6 +23,12 @@ import ComAvatar from '@tier0/ui/components/com-avatar';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@tier0/ui/components/ui/tooltip';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuTrigger } from '@tier0/ui/components/ui/dropdown-menu';
 import ComConfirmDialog from '@tier0/ui/components/com-confirm-dialog';
+import { StatusDot } from '@tier0/ui/components/ui/status-dot';
+import { Segmented } from '@tier0/ui/components/ui/segmented';
+import { KeyValue } from '@tier0/ui/components/ui/key-value';
+import { Steps } from '@tier0/ui/components/ui/steps';
+import { Timeline } from '@tier0/ui/components/ui/timeline';
+import { EmptyState } from '@tier0/ui/components/ui/empty-state';
 
 // 每个预览只用 @tier0/ui 的组件，不写自定义样式（布局用的 flex / gap 除外）
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -144,7 +150,109 @@ const PREVIEWS: Record<string, () => ReactNode> = {
     </div>
   ),
   dialog: () => <DialogDemo />,
+  'status-dot': () => (
+    <div className="grid gap-4">
+      <Row label="运行态">
+        <StatusDot tone="success" label="运行中" pulse />
+        <StatusDot tone="accent" label="实时采集" pulse />
+        <StatusDot tone="warning" label="温度偏高" />
+        <StatusDot tone="error" label="已停机" />
+        <StatusDot tone="info" label="同步中" />
+        <StatusDot tone="neutral" label="空闲" />
+        <StatusDot tone="unknown" label="未知" />
+      </Row>
+      <Row label="尺寸">
+        <StatusDot tone="success" label="sm" size="sm" />
+        <StatusDot tone="success" label="md" size="md" />
+      </Row>
+    </div>
+  ),
+  segmented: () => <SegmentedDemo />,
+  'key-value': () => (
+    <div className="grid w-[460px] max-w-full gap-4">
+      <div className="border-border grid gap-2 rounded-md border p-4">
+        <KeyValue label="设备路径" value="Factory-A / Line-01 / CNC-03" />
+        <KeyValue label="主轴温度" value="72.4" unit="°C" tone="warning" />
+        <KeyValue label="采样频率" value="500" unit="ms" />
+        <KeyValue label="冷却液流量" unknown />
+      </div>
+      <div className="grid grid-cols-3 gap-3">
+        <KeyValue layout="stacked" label="OEE" value="86.4" unit="%" tone="success" />
+        <KeyValue layout="stacked" label="当日产量" value="1,284" unit="件" />
+        <KeyValue layout="stacked" label="在线设备" value="12 / 12" tone="accent" />
+      </div>
+    </div>
+  ),
+  steps: () => (
+    <div className="w-[540px] max-w-full">
+      <Steps
+        items={[
+          { title: '接入数据源', description: 'OPC UA 已连接', status: 'done', meta: '09:12' },
+          { title: '语义建模', description: '绑定至 Line-01', status: 'active', meta: '进行中' },
+          { title: '发布应用', description: '等待审核', status: 'pending' },
+        ]}
+      />
+    </div>
+  ),
+  timeline: () => (
+    <div className="w-[500px] max-w-full">
+      <Timeline
+        items={[
+          { title: 'CNC-03 主轴温度超过阈值', timestamp: '14:22:08', operator: '系统告警', detail: '当前 78.6 °C（阈值 75.0 °C）', badge: '告警', tone: 'warning' },
+          { title: '自动派发点检工单 WO-1042', timestamp: '14:22:15', operator: 'Factory Agent', detail: '已通知当班维护工程师林一', badge: 'Agent', tone: 'accent' },
+          { title: '温度回落至正常区间', timestamp: '14:35:40', operator: '林一', detail: '主轴温度稳定在 64.2 °C', badge: '已恢复', tone: 'success' },
+        ]}
+      />
+    </div>
+  ),
+  'empty-state': () => (
+    <div className="grid w-[520px] max-w-full gap-4">
+      <div className="border-border rounded-md border">
+        <EmptyState
+          compact
+          icon={<Database className="size-5" />}
+          title="还没有接入数据源"
+          description="先添加一台 PLC 或业务系统，接入后即可在看板与 Agent 中复用。"
+          action={<Button size="sm" icon={<Plus />}>新建数据源</Button>}
+        />
+      </div>
+      <div className="border-border rounded-md border">
+        <EmptyState
+          compact
+          tone="error"
+          title="无法加载告警列表"
+          description="连接数据源服务超时，请检查网关状态后重试。"
+          action={<Button size="sm" variant="outline">重试</Button>}
+        />
+      </div>
+    </div>
+  ),
 };
+
+function SegmentedDemo() {
+  const [range, setRange] = useState('24h');
+  const [view, setView] = useState('list');
+  return (
+    <div className="grid gap-4">
+      <Row label="sm">
+        <Segmented
+          size="sm"
+          value={range}
+          onValueChange={setRange}
+          options={[{ value: '1h', label: '近 1 小时' }, { value: '24h', label: '近 24 小时' }, { value: '7d', label: '近 7 天' }]}
+        />
+      </Row>
+      <Row label="md">
+        <Segmented
+          size="md"
+          value={view}
+          onValueChange={setView}
+          options={[{ value: 'list', label: '列表' }, { value: 'topology', label: '拓扑' }, { value: 'raw', label: '原始报文' }]}
+        />
+      </Row>
+    </div>
+  );
+}
 
 function DialogDemo() {
   const [open, setOpen] = useState(true);

@@ -1,4 +1,7 @@
+'use client';
+
 import { cn } from '@tier0/utils';
+import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 // 根据工作区名称哈希到固定配色，保证同名始终显示相同颜色。
@@ -36,15 +39,33 @@ interface ComAvatarProps {
 
 // Given: 工作区名称 + 可选头像 URL When: 渲染 Then: 有图显图、无图显首字母 + 主题配色
 export default function ComAvatar({ name = '', src, className, fallbackClassName }: ComAvatarProps) {
+  // 与工作空间 Store 使用同一头像标识；换图或移除头像时清空已加载状态。
+  return <AvatarContent key={src?.split('?')[0] || ''} {...{ name, src, className, fallbackClassName }} />;
+}
+
+function AvatarContent({ name = '', src, className, fallbackClassName }: ComAvatarProps) {
+  const [loadedSrc, setLoadedSrc] = useState<string>();
+  const retainedSrc = loadedSrc && loadedSrc !== src ? loadedSrc : undefined;
   const { bg, text } = getWorkspaceAvatarTheme(name);
   const initial = name.charAt(0).toUpperCase();
 
   return (
     <Avatar className={cn('size-8', className)}>
-      <AvatarImage src={src} alt={name} />
-      <AvatarFallback className={fallbackClassName} style={{ background: bg, color: text }}>
-        {initial}
-      </AvatarFallback>
+      {retainedSrc && <img className="aspect-square size-full" src={retainedSrc} alt={name} />}
+      <AvatarImage
+        src={src}
+        alt={name}
+        className={retainedSrc ? 'absolute inset-0' : undefined}
+        onLoadingStatusChange={(status) => {
+          // 签名刷新期间保留已经显示的图，新地址加载成功后再替换。
+          if (status === 'loaded') setLoadedSrc(src);
+        }}
+      />
+      {!retainedSrc && (
+        <AvatarFallback className={fallbackClassName} style={{ background: bg, color: text }}>
+          {initial}
+        </AvatarFallback>
+      )}
     </Avatar>
   );
 }

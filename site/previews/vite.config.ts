@@ -27,6 +27,7 @@ export default defineConfig({
       { find: '@tier0/utils', replacement: pkg('utils/src/index.ts') },
       { find: '@tier0/hooks', replacement: pkg('hooks/src/index.ts') },
       { find: 'next-intl', replacement: path.resolve(__dirname, 'shims/next-intl.ts') },
+      { find: 'libphonenumber-js/max', replacement: path.resolve(__dirname, 'shims/libphonenumber-js-max.ts') },
     ],
   },
   css: { preprocessorOptions: { scss: { api: 'modern-compiler', silenceDeprecations: ['import', 'global-builtin'] } } },

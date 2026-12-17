@@ -14,17 +14,25 @@ const spinnerSizeClassNames: Record<ComGlobalSpinnerSize, string> = {
   inline: 'global-spinner--inline',
 };
 
-function ComGlobalSpinner({ className, size = 'page', ...props }: ComGlobalSpinnerProps) {
-  const t = useTranslations();
+function GlobalSpinner({ className, size = 'page', ...props }: ComGlobalSpinnerProps) {
   return (
     <span
       role="status"
-      aria-label={t('ui.common.loading')}
       className={cn('global-spinner block', spinnerSizeClassNames[size], className)}
       data-size={size}
       {...props}
     />
   );
+}
+
+function LocalizedGlobalSpinner(props: ComGlobalSpinnerProps) {
+  const t = useTranslations();
+  return <GlobalSpinner {...props} aria-label={t('ui.common.loading')} />;
+}
+
+function ComGlobalSpinner(props: ComGlobalSpinnerProps) {
+  // The first-page fallback supplies its own label before the locale provider is available.
+  return props['aria-label'] === undefined ? <LocalizedGlobalSpinner {...props} /> : <GlobalSpinner {...props} />;
 }
 
 export { ComGlobalSpinner, type ComGlobalSpinnerSize };

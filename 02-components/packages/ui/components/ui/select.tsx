@@ -7,6 +7,7 @@ import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { cn } from '@tier0/utils';
+import { PortalHost } from './portal-host';
 
 type WithBorderProp = { withBorder?: boolean };
 
@@ -18,8 +19,14 @@ function SelectGroup({ ...props }: React.ComponentProps<typeof SelectPrimitive.G
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
-function SelectValue({ ...props }: React.ComponentProps<typeof SelectPrimitive.Value>) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />;
+function SelectValue({ placeholder, ...props }: React.ComponentProps<typeof SelectPrimitive.Value>) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      {...props}
+      placeholder={placeholder == null ? placeholder : <span className="contents">{placeholder}</span>}
+    />
+  );
 }
 
 function SelectTrigger({
@@ -69,8 +76,9 @@ function SelectContent({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content> &
   WithBorderProp & { hideScrollButtons?: boolean; container?: HTMLElement | null }) {
+  const host = React.useContext(PortalHost);
   return (
-    <SelectPrimitive.Portal container={container ?? undefined}>
+    <SelectPrimitive.Portal container={container ?? host}>
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
@@ -119,7 +127,10 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText>
+        {/* Radix 将子节点 Portal 到 SelectValue；用稳定元素包住文字，兼容浏览器翻译后的卸载。 */}
+        <span className="contents">{children}</span>
+      </SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   );
 }

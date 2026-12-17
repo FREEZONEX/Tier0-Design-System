@@ -22,6 +22,7 @@ type AntTableLeafColumn<T> = AntTableColumn<T> & {
 export interface AntTableProps<T> extends Omit<AntdTableProps<T>, 'columns'> {
   columns?: AntTableColumn<T>[];
   columnResize?: CnTableColumnResizeConfig;
+  loadingIndicator?: ReactNode;
 }
 
 interface PreparedLeafColumn<T> {
@@ -193,6 +194,7 @@ export function AntTable<T>({
   rowSelection,
   bordered = true,
   loading = false,
+  loadingIndicator = <Spinner />,
   columns,
   locale,
   components,
@@ -315,7 +317,7 @@ export function AntTable<T>({
     <div ref={containerRef} className={cn('relative', className)}>
       {loading && (
         <div className="bg-bg/50 absolute top-0 left-0 z-10 flex h-full w-full items-center justify-center">
-          <Spinner />
+          {loadingIndicator}
         </div>
       )}
       <Table

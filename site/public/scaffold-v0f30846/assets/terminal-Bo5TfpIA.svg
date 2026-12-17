@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1360" height="424" viewBox="0 0 680 212">
+  <defs>
+    <linearGradient id="pin"><stop stop-color="#a9762e"/><stop offset=".45" stop-color="#ffdf8c"/><stop offset="1" stop-color="#b77a26"/></linearGradient>
+    <linearGradient id="base" x2="0" y2="1"><stop stop-color="#475563"/><stop offset="1" stop-color="#17222f"/></linearGradient>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#c8d4db" stroke-width=".6"/></pattern>
+    <g id="terminal"><path d="M-9 49 -5 42H5L9 49V182L5 190H-5L-9 182Z" fill="url(#pin)" stroke="#9f7228"/><path d="M-5 49V180" stroke="#fff3c3" stroke-width="2"/></g>
+  </defs>
+  <rect width="680" height="212" fill="#f8fafb"/><rect width="680" height="212" fill="url(#grid)"/>
+  <use xlink:href="#terminal" x="104"/><use xlink:href="#terminal" x="176"/><use xlink:href="#terminal" x="248"/><use xlink:href="#terminal" x="320"/><use xlink:href="#terminal" x="392"/><use xlink:href="#terminal" x="464"/><use xlink:href="#terminal" x="536"/>
+  <rect x="57" y="121" width="528" height="37" rx="4" fill="url(#base)"/>
+  <path d="M60 128h521" stroke="#74818c"/><path d="M61 153h519" stroke="#0b1624"/>
+  <path d="M104 14v25m72-25v25M104 23h72M107 20l-3 3 3 3m66-6 3 3-3 3M297 84h14m18 0h14m-38-4 6 4-6 4m30-8-6 4 6 4M311 77V92m18-15V92" stroke="#395366" stroke-width="1.5" fill="none"/>
+  <path d="M554 42h56M588 121h22M602 42v79m-5-70 5-9 5 9m-10 61 5 9 5-9" stroke="#be3030" stroke-width="2" fill="none"/>
+  <g font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#233645">
+    <text x="192" y="27">针脚间距</text><text x="275" y="73">接触宽度</text>
+    <text x="614" y="78" fill="#aa2424">端子</text><text x="614" y="96" fill="#aa2424">高度</text>
+  </g>
+</svg>

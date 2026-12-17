@@ -15,6 +15,8 @@ interface UsePaginationParams {
   refreshInterval?: number;
   rowKey?: string;
   defaultSort?: any;
+  initialSearch?: Record<string, unknown>;
+  clampPageToTotal?: boolean;
   appendData?: boolean;
 }
 
@@ -42,6 +44,8 @@ export const usePagination = <T>({
   refreshInterval = 5000,
   rowKey = 'id',
   defaultSort = {},
+  initialSearch = {},
+  clampPageToTotal = false,
   appendData = false,
 }: UsePaginationParams) => {
   /** ========== State ========== */
@@ -59,7 +63,7 @@ export const usePagination = <T>({
   const [requestParams, setRequestParams] = useState({
     pageNo: initPage,
     pageSize: initPageSize,
-    search: {},
+    search: initialSearch,
     sort: defaultSort,
   });
 
@@ -101,6 +105,14 @@ export const usePagination = <T>({
         );
 
         if (controller.signal.aborted || abortRef.current !== controller) return;
+
+        if (clampPageToTotal && res?.total != null) {
+          const lastPage = Math.max(1, Math.ceil(Number(res.total) / requestParams.pageSize));
+          if (requestParams.pageNo > lastPage) {
+            setRequestParams((previous) => ({ ...previous, pageNo: lastPage }));
+            return;
+          }
+        }
 
         if (appendData && requestParams.pageNo > 1) {
           // 按 rowKey 幂等去重：OFFSET 翻页期间列表被并发增删会使页窗口漂移，下一页可能
@@ -157,6 +169,7 @@ export const usePagination = <T>({
       autoRefresh,
       refreshInterval,
       appendData,
+      clampPageToTotal,
       rowKey,
       fetchApi,
       defaultParams,
@@ -205,12 +218,13 @@ export const usePagination = <T>({
     updateParams({ pageNo: getValidPageNo(current, nextPageSize), pageSize: nextPageSize });
   };
 
-  const setSearchParams = (search: any, reset = true) => {
-    updateParams({
+  const setSearchParams = useCallback((search: any, reset = true) => {
+    setRequestParams((previous) => ({
+      ...previous,
       pageNo: 1,
-      search: reset ? search : { ...requestParams.search, ...search },
-    });
-  };
+      search: reset ? search : { ...previous.search, ...search },
+    }));
+  }, []);
 
   const setSort = (sort: any) => updateParams({ sort, pageNo: 1 });
 

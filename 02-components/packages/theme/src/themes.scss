@@ -14,10 +14,13 @@
   --tier0-text-accent: var(--tier0-v-black-500);
   --tier0-text-tertiary: var(--tier0-v-grey-400);
   --tier0-text-placeholder: var(--tier0-v-grey-300);
+  --tier0-edge-authorize-foreground: var(--tier0-v-black-800);
+  --tier0-text-menu: var(--tier0-v-black-700); // 下拉菜单项文字与图标（设计稿 Black/700）
 
   // 边框颜色
   --tier0-border: var(--tier0-v-grey-200);
   --tier0-border-secondary: var(--tier0-v-grey-100); // 更浅灰的边框
+  --tier0-border-strong: var(--tier0-v-grey-300); // 更深灰的边框（卡片悬停、封面按钮）
 
   // 主题色-黑色
   --tier0-theme-primary: var(--tier0-v-black-900);
@@ -48,8 +51,10 @@
   /* 高亮色 文案与边框 */
   --tier0-highlight-text: var(--tier0-v-fx-green-600);
   --tier0-highlight-text-deep: var(--tier0-v-fx-green-800);
+  --tier0-highlight-text-strong: var(--tier0-v-fx-green-900); // 浅底（#fff / #f9f9f9）WCAG AA ≥4.5:1 绿色链接与强调文
   --tier0-highlight-text-accent: var(--tier0-v-fx-green-700);
   --tier0-highlight-border: var(--tier0-v-fx-green-300);
+  --tier0-plan-highlight: var(--tier0-v-plan-green);
 
   // 状态定义
   // success
@@ -71,6 +76,7 @@
   --tier0-warning-fill: var(--tier0-v-warning-600); // 进度条 / 用量条的实心填充（500 作为填充过浅）
   --tier0-warning-secondary: var(--tier0-v-warning-300); // 较浅，边框等
   --tier0-warning-accent: var(--tier0-v-warning-200); // 更浅，无边框背景等
+  --tier0-warning-accent-foreground: var(--tier0-v-warning-on-accent);
   --tier0-warning-tertiary: var(--tier0-v-warning-100); // 更浅，有边框背景等
 
   // orange
@@ -170,7 +176,10 @@
   --chart-3: oklch(39.8% 0.07 227.392deg);
   --chart-4: oklch(82.8% 0.189 84.429deg);
   --chart-5: oklch(76.9% 0.188 70.08deg);
-  --sidebar: var(--tier0-v-primary-white);
+  --tier0-credit-usage-app-builder: #73b200;
+  --tier0-credit-usage-uns-agent: #2563eb;
+  --tier0-credit-usage-other: #7c3aed;
+  --sidebar: var(--tier0-v-bg-white); // 侧边栏底色与设计稿一致：near-white #fcfcfc，内容区保持纯白
   --sidebar-foreground: var(--tier0-v-black-900);
   --sidebar-primary: var(--tier0-primary);
   --sidebar-primary-foreground: var(--tier0-primary-foreground);
@@ -202,8 +211,10 @@
 
   // 文案颜色
   --tier0-text-color: var(--tier0-v-primary-white);
-  --tier0-text-secondary: var(--tier0-v-black-600);
-  --tier0-text-tertiary: var(--tier0-v-black-400);
+  --tier0-text-secondary: var(--tier0-v-grey-300);
+  --tier0-text-tertiary: var(--tier0-v-grey-400);
+  --tier0-text-menu: var(--tier0-v-primary-white); // 暗色下与主文字同色，避免深底深字
+  --tier0-highlight-text-strong: var(--tier0-v-fx-green-500); // 暗底 WCAG AA 高对比度绿色链接与强调文
 
   // 滚动条
   --tier0-scrollbar: var(--tier0-v-gray-700);
@@ -233,6 +244,9 @@
   --chart-3: oklch(76.9% 0.188 70.08deg);
   --chart-4: oklch(62.7% 0.265 303.9deg);
   --chart-5: oklch(64.5% 0.246 16.439deg);
+  --tier0-credit-usage-app-builder: #99cc2d;
+  --tier0-credit-usage-uns-agent: #5790ff;
+  --tier0-credit-usage-other: #a578ff;
   --sidebar: var(--tier0-v-black-900);
   --sidebar-foreground: oklch(98.5% 0 0deg);
   --sidebar-primary: var(--tier0-primary);

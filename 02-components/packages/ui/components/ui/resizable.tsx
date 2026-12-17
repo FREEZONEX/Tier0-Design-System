@@ -45,3 +45,5 @@ function ResizableHandle({
 }
 
 export { ResizableHandle, ResizablePanel, ResizablePanelGroup };
+// 折叠 / 展开面板用（collapsible Panel 的 panelRef）
+export { usePanelRef } from 'react-resizable-panels';

@@ -88,6 +88,8 @@ export interface CnTableProps {
 
   rowKey?: string;
   className?: string;
+  tableClassName?: string;
+  emptyContent?: ReactNode;
 
   pagination?: false | PaginationConfig;
 
@@ -168,46 +170,6 @@ function SelectionBar({
 //   onClear: () => void;
 // }
 
-// function SelectionDropdown({
-//   total,
-//   currentPageCount,
-//   isAllSelected,
-//   isPageAllSelected,
-//   onSelectAll,
-//   onSelectPage,
-//   onClear,
-// }: SelectionDropdownProps) {
-//   return (
-//     <DropdownMenu>
-//       <DropdownMenuTrigger asChild>
-//         <button
-//           type="button"
-//           className="text-text-tertiary hover:text-text inline-flex h-4 w-4 items-center justify-center rounded-sm"
-//           aria-label="Open selection menu"
-//         >
-//           <ChevronDown className="size-3.5" />
-//         </button>
-//       </DropdownMenuTrigger>
-//       <DropdownMenuContent align="start" sideOffset={6}>
-//         <DropdownMenuItem onSelect={onSelectAll}>
-//           <Check className={cn('mr-2 size-3.5 shrink-0', isAllSelected ? 'opacity-100' : 'opacity-0')} />
-//           {`Select All (${total})`}
-//         </DropdownMenuItem>
-//         <DropdownMenuItem onSelect={onSelectPage}>
-//           <Check
-//             className={cn('mr-2 size-3.5 shrink-0', !isAllSelected && isPageAllSelected ? 'opacity-100' : 'opacity-0')}
-//           />
-//           {`Select This Page (${currentPageCount})`}
-//         </DropdownMenuItem>
-//         <DropdownMenuItem className="text-error focus:text-error" onSelect={onClear}>
-//           <span className="inline-block w-[22px]" />
-//           Deselect All
-//         </DropdownMenuItem>
-//       </DropdownMenuContent>
-//     </DropdownMenu>
-//   );
-// }
-
 export default function CnTable({
   columns,
   dataSource,
@@ -219,6 +181,8 @@ export default function CnTable({
   loading = false,
   columnResize,
   className,
+  tableClassName,
+  emptyContent,
   onRow,
   sortField,
   sortOrder,
@@ -227,7 +191,7 @@ export default function CnTable({
   const t = useTranslations();
   const [openColumnFilters, setOpenColumnFilters] = useState<Record<string, boolean>>({});
   const enableScroll = scroll?.y;
-  const showLoadingEmpty = loading && dataSource.length === 0;
+  const showLoadingEmpty = loading && dataSource.length === 0 && !Object.values(openColumnFilters).some(Boolean);
   const allRowKeys = dataSource.map((item) => item[rowKey]);
   const isEnhanced = rowSelection?.mode === 'enhanced';
   const selectionState: EnhancedRowSelectionState = {
@@ -565,7 +529,7 @@ export default function CnTable({
   return (
     <div className={cn('relative flex w-full flex-col', className)}>
       {loading && <ComLoading />}
-      <div className={cn({ 'rounded-md border': bordered })}>
+      <div data-slot="cn-table-content" className={cn({ 'rounded-md border': bordered })}>
         {rowSelection && isEnhanced && (
           <SelectionBar
             total={totalSelectable}
@@ -583,10 +547,11 @@ export default function CnTable({
         ) : (
           <div
             ref={containerRef}
-            className="w-full overflow-x-auto"
+            data-slot="table-scroll-container"
+            className="@container w-full overflow-x-auto"
             style={enableScroll ? { maxHeight: scroll.y } : {}}
           >
-            <table className="w-full table-fixed caption-bottom text-sm">
+            <table className={cn('w-full table-fixed caption-bottom text-sm', tableClassName)}>
               {renderColGroup()}
 
               <TableHeader className="bg-bg sticky top-0 z-10 font-medium">
@@ -671,21 +636,32 @@ export default function CnTable({
 
               <TableBody>
                 {dataSource.length === 0 ? (
-                  <TableRow>
-                    <TableCell
-                      colSpan={columns.length + (rowSelection ? 1 : 0)}
-                      className="hover:bg-bg py-30 text-center"
-                    >
-                      <div className="flex flex-col items-center justify-center gap-1">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- Shared packages cannot depend on next/image for a fixed local SVG. */}
-                        <img src={tableNoDataSrc} width={100} height={76} alt={t('ui.table.emptyAlt')} />
-                        <p className="text-text-tertiary text-center text-[20px] leading-7 font-medium tracking-[-0.1px]">
-                          {t('ui.table.emptyTitle')}
-                        </p>
-                        <p className="text-text-tertiary text-center text-sm leading-5">{t('ui.table.emptyDesc')}</p>
-                      </div>
-                    </TableCell>
-                  </TableRow>
+                  emptyContent !== undefined ? (
+                    <TableRow className="hover:bg-transparent">
+                      <TableCell
+                        colSpan={columns.length + (rowSelection ? 1 : 0)}
+                        className="hover:bg-bg p-0 text-center whitespace-normal"
+                      >
+                        <div className="sticky left-0 w-[100cqi] max-w-full">{emptyContent}</div>
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={columns.length + (rowSelection ? 1 : 0)}
+                        className="hover:bg-bg py-30 text-center"
+                      >
+                        <div className="flex flex-col items-center justify-center gap-1">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- Shared packages cannot depend on next/image for a fixed local SVG. */}
+                          <img src={tableNoDataSrc} width={100} height={76} alt={t('ui.table.emptyAlt')} />
+                          <p className="text-text-tertiary text-center text-[20px] leading-7 font-medium tracking-[-0.1px]">
+                            {t('ui.table.emptyTitle')}
+                          </p>
+                          <p className="text-text-tertiary text-center text-sm leading-5">{t('ui.table.emptyDesc')}</p>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )
                 ) : (
                   dataSource.map((record, index) => {
                     const key = record[rowKey];
@@ -740,7 +716,7 @@ export default function CnTable({
         )}
       </div>
 
-      {pagination && dataSource.length > 0 && (
+      {pagination && (dataSource.length > 0 || pagination.current > 1) && (
         <CnPagination
           className="justify-end"
           current={pagination.current}

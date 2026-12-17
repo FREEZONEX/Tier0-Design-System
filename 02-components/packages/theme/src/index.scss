@@ -7,9 +7,6 @@ html,
 body {
   height: 100%;
   font-family: var(--font-app-sans), Arial, sans-serif;
-
-  // CnDialog弹窗后设置pointer-events:none;导致里面的下拉菜单或者选项点击失效
-  pointer-events: auto !important;
 }
 
 .font-app-sans-variable {
@@ -60,12 +57,6 @@ a:hover {
 
   // todo: 取消全局 a 标签颜色覆盖
 }
-
-// toast custom
-// [data-sonner-toast] {
-//   width: 400px !important; /* 自定义宽度 */
-//   // max-width: 90vw; /* 小屏下自适应 */
-// }
 
 /* SUCCESS */
 [data-sonner-toast][data-type='success'] {
@@ -130,8 +121,6 @@ a:hover {
   animation: global-spinner-up 2.4s cubic-bezier(0, 0, 0.24, 1.21) infinite;
   left: 50%;
   background: var(--color);
-
-  // box-shadow: 0 0 calc(var(--size) / 3) rgba(0, 0, 0, 0.25);
 }
 
 .global-spinner::after {
@@ -223,7 +212,7 @@ a:hover {
   }
 }
 
-// 隐藏滚动条但保持滚��功能
+// 隐藏滚动条但保持滚动功能
 .hide-scrollbar {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
@@ -240,7 +229,5 @@ a:hover {
   &:hover,
   &:focus-visible {
     background-color: transparent !important;
-
-    // background: transparent !important;
   }
 }

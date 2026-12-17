@@ -59,6 +59,8 @@ function normalizeOkButtonProps(okBtnProps?: CnDialogOkButtonProps) {
 
 export interface CnDialogProps {
   children?: React.ReactNode;
+  /** 非滚动浮层插槽；定位及视口留白由调用方控制。 */
+  floatingContent?: React.ReactNode;
   dialogTrigger?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
@@ -72,9 +74,11 @@ export interface CnDialogProps {
   defaultOpen?: boolean;
   loading?: boolean;
   onSubmit?: () => void | PromiseLike<unknown>;
-  onCancel?: () => void; // 点击遮罩层或右上角叉或取消按钮的回调
+  onCancel?: () => void; // 右上角关闭、取消按钮或 Esc 关闭时的回调
   onOpenChange?: (open: boolean) => void;
-  onInteractOutside?: (e: Event) => void; // 点击遮罩层时的回调，可以调用 e.preventDefault() 阻止关闭
+  onInteractOutside?: (e: Event) => void; // 外部交互通知；底层统一阻止外部交互关闭弹窗
+  onOpenAutoFocus?: React.ComponentProps<typeof DialogContent>['onOpenAutoFocus'];
+  onCloseAutoFocus?: React.ComponentProps<typeof DialogContent>['onCloseAutoFocus'];
   cancelBtnProps?: ButtonProps;
   okBtnProps?: CnDialogOkButtonProps;
   className?: string;
@@ -90,6 +94,7 @@ export interface CnDialogProps {
 
 export function CnDialog({
   children,
+  floatingContent,
   dialogTrigger,
   title,
   description,
@@ -106,6 +111,8 @@ export function CnDialog({
   onSubmit,
   onOpenChange,
   onInteractOutside,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   cancelBtnProps,
   okBtnProps,
   className,
@@ -175,12 +182,16 @@ export function CnDialog({
         // 无 description 时 Radix 仍会把 aria-describedby 指向一个从未渲染的节点（悬空引用 + dev 警告）；
         // 官方摘除方式就是显式传 undefined，故此处条件展开而不是无条件传参。
         {...(description ? {} : { 'aria-describedby': undefined })}
-        className={cn('max-h-[calc(100vh-2rem)]', overflowScroll ? 'flex flex-col px-0' : '', className)}
-        onOpenAutoFocus={(e) => {
-          e.preventDefault(); // 阻止默认的自动聚焦
-        }}
+        className={cn(
+          'max-h-[calc(100vh-2rem)] w-[min(480px,calc(100%_-_2rem))]',
+          overflowScroll && 'flex flex-col px-0',
+          className
+        )}
+        onOpenAutoFocus={onOpenAutoFocus ?? ((event) => event.preventDefault())}
+        onCloseAutoFocus={onCloseAutoFocus}
         onInteractOutside={onInteractOutside}
       >
+        {floatingContent}
         <DialogHeader className={cn(overflowScroll ? 'shrink-0 px-8' : '', headerClassName)}>
           {title && (
             // 原生 tooltip 只对字符串标题有意义：ReactNode 标题 String() 出来是 [object Object]（Codex CR P2）
@@ -203,7 +214,9 @@ export function CnDialog({
           // flex-col 复刻 DialogContent 的列布局，让已有调用方内部的 flex-1 嵌套滚动结构维持原有尺寸级联。
           // gap-[inherit] 取 DialogContent 自身算出的 gap（默认 gap-8，调用方可覆盖如 gap-5）套用到这层，
           // 让 children 之间的间距与未包裹前一致，无需在 CnDialog 上新增 gap 透传 prop（Codex #1982 3986937217）。
-          <div className="flex min-h-0 flex-1 flex-col gap-[inherit] overflow-y-auto">{children}</div>
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-[inherit] overflow-x-hidden overflow-y-auto">
+            {children}
+          </div>
         ) : (
           children
         )}

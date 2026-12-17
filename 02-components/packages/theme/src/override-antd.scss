@@ -22,7 +22,6 @@
 }
 
 .ant-select-dropdown .ant-select-item {
-  // height: 32px;
   padding: 5px 12px;
 }
 
@@ -75,8 +74,6 @@
   .ant-tree-treenode {
     width: 100%;
     margin: 0;
-
-    // border-bottom: 1px solid var(--tier0-border);
     padding: 0 16px;
 
     &:hover {
@@ -150,18 +147,6 @@
     overflow: auto !important;
   }
 
-  // .ant-table-thead
-  //   > tr
-  //   > th:not(:last-child, .ant-table-selection-column, .ant-table-row-expand-icon-cell, [colspan])::before {
-  //   inset-inline-start: 0;
-  // }
-
-  // .ant-table-thead > tr > th.ant-table-cell:first-child {
-  //   &::before {
-  //     background-color: inherit !important;
-  //   }
-  // }
-
   .ant-table-thead > tr > th.ant-table-cell:has(+ .ant-table-cell-scrollbar) {
     &::before {
       background-color: inherit !important;
@@ -183,4 +168,15 @@
       border-bottom-color: transparent;
     }
   }
+}
+
+// Radix 模态层（Dialog、Sheet、模态 DropdownMenu）打开期间会给 body 设 pointer-events: none，
+// antd 弹层默认挂在 body 下，会继承这个值而点不了。弹层在 React 树里仍属于触发它的 Dialog，
+// Radix 不会把点击当成外部点击，所以只需放开 antd 弹层本身，不能在 html/body 上全局覆盖。
+.ant-select-dropdown,
+.ant-picker-dropdown,
+.ant-dropdown,
+.ant-dropdown-menu-submenu-popup,
+.ant-popover {
+  pointer-events: auto;
 }

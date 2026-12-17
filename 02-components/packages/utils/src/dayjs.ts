@@ -7,7 +7,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 dayjs.extend(customParseFormat);
 dayjs.extend(relativeTime);
 
-export type DayjsLocale = 'en' | 'zh-cn';
+export type DayjsLocale = 'en' | 'zh-cn' | 'ja' | 'ko' | 'th' | 'ru';
 
 export function setDayjsLocale(lang: DayjsLocale) {
   dayjs.locale(lang);

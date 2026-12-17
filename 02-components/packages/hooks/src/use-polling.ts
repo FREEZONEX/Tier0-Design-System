@@ -99,16 +99,21 @@ export function usePolling(
       () => delayRef.current
     )
   );
+  // 上一轮 effect 清理时调度器是否在运行；首次挂载视为运行（隐藏态挂载照常启动并读一次）。
+  const wasActiveRef = useRef(true);
 
   useEffect(() => {
     if (!enabled) return;
     enabledRef.current = true;
-    scheduler.start(immediate);
+    // delay / immediate 变化引起的重启：之前已因页面隐藏暂停、现在仍隐藏时不启动，
+    // 否则隐藏页会被重新拉起轮询；可见时由下面的 resume 立即读一次。
+    if (wasActiveRef.current || !autoPauseOnHidden || document.visibilityState !== 'hidden') scheduler.start(immediate);
     return () => {
+      wasActiveRef.current = scheduler.isActive();
       enabledRef.current = false;
       scheduler.stop();
     };
-  }, [enabled, delay, immediate, scheduler]);
+  }, [enabled, delay, immediate, autoPauseOnHidden, scheduler]);
 
   const pause = useCallback(() => scheduler.stop(), [scheduler]);
 
