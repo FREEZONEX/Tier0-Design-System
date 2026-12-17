@@ -123,6 +123,7 @@ description: 制作符合 Tier0 品牌规范的交互式 HTML 演示文稿（PPT
 - 官方 Logo SVG：`03-brand/logo/assets/`
 - 官方网址与二维码：`03-brand/links/`
 - 基准成稿（中文 / 英文）：`site/public/slides/Tier0-Product-Overview-ZH.html`、`site/public/slides/Tier0-Product-Overview-EN.html`
+- 静态检查与无头渲染：`scripts/tier0-lint.mjs`、`scripts/render-check.mjs`
 - 常见陷阱：`.agents/skills/tier0-slides/gotchas.md`
 
 ## Limit（禁止事项与正反例）
