@@ -111,7 +111,7 @@ for grp in ['shell', 'width', 'breakpoint', 'grid']:
         VALS[f'layout.{grp}.{k}'] = str(val(v) if isinstance(v, str) else v)
 # Components：从 02-components/guidelines 每个文件的「摘要」生成，规则正文只在那里维护
 GUIDE = ROOT / '02-components/guidelines'
-ORDER = ['app-shell', 'page-layout', 'button', 'card', 'form', 'status', 'metric', 'alert-list', 'states', 'overlay', 'chart', 'interaction', 'icon', 'logo']
+ORDER = ['app-shell', 'page-layout', 'button', 'card', 'form', 'status', 'metric', 'alert-list', 'states', 'overlay', 'chart', 'interaction', 'copywriting', 'icon', 'logo']
 comp = []
 for f in ORDER:
     m = re.search(r'^> 摘要（(.+?)）：(.+)$', (GUIDE / f'{f}.md').read_text(encoding='utf-8'), re.M)
