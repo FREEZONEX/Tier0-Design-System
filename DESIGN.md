@@ -339,15 +339,15 @@ Tier0 为制造业构建 Agentic 工业数据平台：工厂设备和业务系�
 - **Page layout**：从任务出发安排首屏；用间距档位表达分组；小于 `breakpoint.md` 侧栏变抽屉，表格只在自身容器内横向滚动，页面不横向溢出。 → `page-layout.md`
 - **Buttons**：默认 `sm` 尺寸；页面主操作用品牌绿 `default` 并带前导图标，弹窗和引导确认用黑底 `primary`，并排的次要操作用 `secondary`，工具栏用 `outline`，危险操作用 `destructive` 并先确认。 → `button.md`
 - **Cards & panels**：白底、1px `border`、`rounded.md`、`card-padding`；不整块填灰、不加阴影、不卡片套卡片；面板只有「标题行 → 内容」两层。 → `card.md`
-- **Forms**：标签常驻输入框上方且点击可聚焦；输入框高 `control-md`（移动端 ≥ 16px）；按语义声明 `type` / `autocomplete`、不拦截输入与粘贴、不预先禁用提交；出错时就地提示并聚焦首个错误字段。 → `form.md`
+- **Forms**：标签常驻上方且点击可聚焦；控件高 `control-md`（移动端 ≥ 16px）；按语义设 `type`/`autocomplete`、不拦截粘贴与输入、不预先禁用提交；出错就地提示并聚焦首个错误字段。 → `form.md`
 - **Status**：设备运行状态写成「圆点 + 文字」；业务流程状态直接用 `AntTag`（default / blue / success / warning / error），不叠加同义圆点；`Badge` 只用于计数。 → `status.md`
 - **Metric**：说明 → 数值 → 单位；卡片主读数用 `metric-lg`，一排小读数用 `metric`；只有超过已知阈值才变 destructive，并写明阈值。 → `metric.md`
 - **Alert list**：每行：严重度标签 → 标题和来源 → 时间；按严重度再按时间排序，严重度只表达一次，不给整行上色。 → `alert-list.md`
-- **Loading / Empty / Error**：加载用形状一致的骨架；空状态说明为什么空、下一步做什么；错误写真实原因并给「重试」。 → `states.md`
+- **Loading / Empty / Error**：加载用形状一致的骨架并避免快闪；空状态说明原因与下一步；错误写真实原因并给「重试」，不留死胡同。 → `states.md`
 - **Overlays**：弹窗遮罩黑色 50%，浮层 `rounded.md`；危险操作先弹确认框。 → `overlay.md`
 - **Charts**：单系列用 `foreground`，多系列用辅助色并在线旁标注；阈值线用 destructive。 → `chart.md`
-- **Interaction**：所有可点击元素有灰色系悬停、充足热区和可见键盘焦点，禁用 `transition: all` 与裸 `outline: none`；滚动防穿透、锚点留顶距、关键状态同步到 URL；禁用为 50% 透明度。 → `interaction.md`
-- **Copywriting**：主动语态、行动导向、用第二人称；按钮直写动作对象，计数用阿拉伯数字且与单位留不间断空格，处理中与后续输入用 `…`，错误文案说明原因并指明出路。 → `copywriting.md`
+- **Interaction**：灰色系悬停、充足热区与清晰键盘焦点，禁用 `transition: all` 与裸 `outline: none`；滚动防穿透、锚点留顶距、关键筛选/页签状态同步到 URL；禁用为 50% 透明度。 → `interaction.md`
+- **Copywriting**：主动语态、直写动作对象、用第二人称；计数用阿拉伯数字且与单位留空格，进行中与后续输入用 `…`，错误文案说明原因与出路，专名防自动翻译。 → `copywriting.md`
 - **Icons**：只用 lucide，按钮和列表里 `icon-sm`，颜色跟随文字。 → `icon.md`
 - **Logo**：用 SVG 文件，亮底用黑色版，产品界面里高度不超过 `logo-ui`。 → `logo.md`
 - **Motion**：时长和曲线只从 `01-tokens/motion.json` 的 `surface` 取：悬停 150ms standard；浮层进入 200ms enter、退出 150ms exit；侧滑面板 300ms standard。
