@@ -6,6 +6,7 @@
 - **新增 Slides 技能与预览**：以《Tier0 产品介绍》中英文版（14 页）为基准补充 `tier0-slides` 技能及常见陷阱，在门户嵌入中/英文 16:9 HTML PPT 交互预览并修复窄视口底栏折行。
 - **门户体验与动效优化**：重构 Skills 页为下划线页签 + 统一细线卡片，引入 CollectUI Arc `Accordion` 替换原生折叠控件；Logo 动效收紧至 `2.65s`、修复信号环描边并补齐亮/暗底切换；修复动效页交互细节并移除全部 `TBD` 标注。
 - **品牌门禁与验收闭环**：新增 `scripts/tier0-lint.mjs`（静态品牌检查）与 `scripts/render-check.mjs`（本地无头渲染），并在 `tier0-design` / `tier0-slides` 补充概念门禁（Concept Gate）、信息守恒与 Render → Look → Fix 视觉自检流程。
+- **Web 交互与表单规范补全**：参考 Vercel Web Interface Guidelines，在 `02-components/guidelines/interaction.md` 与 `form.md` 补充键盘焦点环、禁用 `transition: all`、`scroll-margin-top`、`overscroll-behavior: contain`、`touch-action: manipulation`、URL 深链接、表单语义 `type`/`autocomplete` 及移动端 16px 防放大规范，并重新生成 `DESIGN.md`。
 
 ## Unreleased
 
